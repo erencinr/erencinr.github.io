@@ -170,7 +170,7 @@
 .ring a::before{content:'[ ';opacity:0;transition:opacity 150ms ease}.ring a::after{content:' ]';opacity:0;transition:opacity 150ms ease}
 .ring a:hover,.ring a:focus-visible{color:var(--text)}.ring a:hover::before,.ring a:hover::after,.ring a:focus-visible::before,.ring a:focus-visible::after{opacity:1}
 .ring-count{color:var(--muted);font-size:10px;vertical-align:super}
-.ring-centre{position:absolute;left:50%;top:50%;width:calc(var(--r) * 1.2);aspect-ratio:1;transform:translate(-50%,-50%);overflow:hidden;background:#f1f1ef;border-radius:50%}.ring-reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ring-centre{position:absolute;left:50%;top:50%;width:calc(var(--r) * 1.2);aspect-ratio:1;transform:translate(-50%,-50%);overflow:hidden;background:#f1f1ef;clip-path:url(#reel-rim)}.ring-reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .js:not(.ready) .ring-centre{opacity:0}.ready .ring-centre{animation:centre-in 900ms cubic-bezier(.16,.8,.25,1) both}
 @keyframes centre-in{from{opacity:0;scale:.6}}
 .ring-centre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:.94;transition:opacity 220ms ease,scale 320ms cubic-bezier(.16,.8,.25,1)}
@@ -201,3 +201,7 @@
 @keyframes pencil-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes pencil-fade{from{opacity:0}}
 @media(max-width:639px){.ring-sketch{display:none}}
+
+/* The reel's uneven rim (clip in markup) and its pencil trace */
+.rim-defs{position:absolute;width:0;height:0}
+.ring-sketch .sk-edge{opacity:.75}

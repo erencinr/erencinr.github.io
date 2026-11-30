@@ -53,6 +53,20 @@ function mediaBlock(block) {
 }
 // Pencil layout sheet behind the home circle: sketchy rings, frame ticks, centre cross and
 // registration marks, the way an animator roughs out a drawing before inking it.
+// The reel's edge: a slightly uneven, hand-cut circle with soft corners, like a crater rim.
+// Points as [angle, radius share]; seeded so every build gives the same shape.
+const rim = (() => {
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+  return Array.from({ length: 30 }, (_, i) => {
+    const a = (i / 30) * Math.PI * 2;
+    return [a, 1 + 0.022 * Math.sin(3 * a + 1) + 0.012 * Math.sin(5 * a + 2.4) + 0.016 * rnd()];
+  });
+})();
+const rimPath = (cx, cy, r, turn = 0, wob = 0) => rim.map(([a, k], i) => {
+  const rr = r * k * 0.97 + wob * Math.sin(7 * a + turn * 3);
+  const x = cx + rr * Math.cos(a + turn), y = cy + rr * Math.sin(a + turn);
+  return `${i ? 'L' : 'M'}${x.toFixed(3)} ${y.toFixed(3)}`;
+}).join('') + 'Z';
 function sketch(n) {
   const C = 600, R = 500, P = v => v.toFixed(1);
   const rings = [[0, 0, 497, 12], [3, -2, 504, 131], [-2, 3, 509, 247]]
@@ -67,10 +81,12 @@ function sketch(n) {
     const a = (-90 + (i + 0.5) * 360 / n) * Math.PI / 180;
     return `<text x="${P(C + 572 * Math.cos(a))}" y="${P(C + 572 * Math.sin(a) + 5)}">${String((i + 1) * 4).padStart(2, '0')}</text>`;
   }).join('');
+  const edge = [[0, 0, 0, 0, 4], [2, -1, 0.02, 4, 5]]
+    .map(([dx, dy, turn, wob, k]) => `<path class="sk-line sk-edge" style="--k:${k}" pathLength="1" d="${rimPath(C + dx, C + dy, 304, turn, wob)}"/>`).join('');
   const cross = `<path class="sk-line" style="--k:3" pathLength="1" d="M40 ${C}H285M915 ${C}H1160M${C} 40V285M${C} 915V1160"/>`;
   const reg = [[70, 70], [1130, 70], [70, 1130], [1130, 1130]]
     .map(([x, y]) => `<g class="sk-reg"><circle cx="${x}" cy="${y}" r="13"/><path d="M${x - 24} ${y}H${x + 24}M${x} ${y - 24}V${y + 24}"/></g>`).join('');
-  return `<svg class="ring-sketch" viewBox="0 0 1200 1200" aria-hidden="true" focusable="false"><defs><filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wobble"/><feDisplacementMap in="SourceGraphic" in2="wobble" scale="7" result="hand"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.35" result="graphite"/><feComposite in="hand" in2="graphite" operator="in"/></filter></defs><g filter="url(#pencil)">${rings}${cross}<g class="sk-ticks">${ticks}</g>${reg}</g><g class="sk-nums">${nums}</g></svg>`;
+  return `<svg class="ring-sketch" viewBox="0 0 1200 1200" aria-hidden="true" focusable="false"><defs><filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wobble"/><feDisplacementMap in="SourceGraphic" in2="wobble" scale="7" result="hand"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.35" result="graphite"/><feComposite in="hand" in2="graphite" operator="in"/></filter></defs><g filter="url(#pencil)">${rings}${edge}${cross}<g class="sk-ticks">${ticks}</g>${reg}</g><g class="sk-nums">${nums}</g></svg>`;
 }
 // Home: the work areas sit on a circle; hovering one shows a cover from it in the middle.
 function ring() {
@@ -79,7 +95,7 @@ function ring() {
     const cover = list.find(p => !p.placeholder);
     return { key, name, href, count: list.length, cover, angle: -90 + i * 360 / categories.length, i };
   });
-  return `<h1 class="sr-only">Eren Çınar — ${esc(site.headline)}</h1><div class="ring">${sketch(items.length)}<div class="ring-centre" aria-hidden="true"><video class="ring-reel" data-src="/assets/videos/showreel.mp4" poster="/assets/images/showreel.jpg" muted loop playsinline preload="none" tabindex="-1"></video>${items.map(it => it.cover ? `<img data-key="${it.key}" src="${esc(it.cover.image)}" alt="" loading="lazy">` : '').join('')}</div><nav aria-label="İş alanları"><ul>${items.map(it => `<li style="--ang:${it.angle}deg;--i:${it.i}"><a href="${it.href}" data-key="${it.key}"><span class="ring-name">${esc(it.name)}</span> <span class="ring-count">${it.count}</span></a></li>`).join('')}</ul></nav></div>`;
+  return `<h1 class="sr-only">Eren Çınar — ${esc(site.headline)}</h1><div class="ring">${sketch(items.length)}<svg class="rim-defs" width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="reel-rim" clipPathUnits="objectBoundingBox"><path d="${rimPath(0.5, 0.5, 0.5)}"/></clipPath></svg><div class="ring-centre" aria-hidden="true"><video class="ring-reel" data-src="/assets/videos/showreel.mp4" poster="/assets/images/showreel.jpg" muted loop playsinline preload="none" tabindex="-1"></video>${items.map(it => it.cover ? `<img data-key="${it.key}" src="${esc(it.cover.image)}" alt="" loading="lazy">` : '').join('')}</div><nav aria-label="İş alanları"><ul>${items.map(it => `<li style="--ang:${it.angle}deg;--i:${it.i}"><a href="${it.href}" data-key="${it.key}"><span class="ring-name">${esc(it.name)}</span> <span class="ring-count">${it.count}</span></a></li>`).join('')}</ul></nav></div>`;
 }
 const pages = new Map();
 pages.set('/', page({active:'all',ring:true,content:ring()}));
