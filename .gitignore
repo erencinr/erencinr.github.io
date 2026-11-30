@@ -1,0 +1,13 @@
+# Build output and tools
+dist/
+node_modules/
+.DS_Store
+.claude/
+
+# Local working material: source footage, reel project, references (not part of the site)
+kaynak/
+showreel/
+sample/
+docs/
+*.zip
+screenshot.png

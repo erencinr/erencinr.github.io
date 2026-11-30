@@ -1,0 +1,114 @@
+// All project content lives here. Paths start at the site root (/assets/...).
+// Optional: avif, webp, srcset, position (e.g. '60% 50%'), previewVideo.
+// Media blocks: image, video, pair. See README.md for complete examples.
+// formats: one or more category keys from the list below. A category with no project is hidden from the menu.
+export const categories = [
+  ['animasyon', 'Animasyon', '/animasyon/'],
+  ['video', 'Reklam & Video', '/reklam-video/'],
+  ['oyun', 'Oyun & Simülasyon', '/oyun-simulasyon/'],
+  ['web', 'Web & Uygulama', '/web-uygulama/'],
+  ['sosyal', 'Sosyal Medya', '/sosyal-medya/'],
+  ['egitim', 'Yapay Zekâ Eğitimi', '/yapay-zeka-egitimi/']
+];
+// Görseller şimdilik yer tutucu; gerçek görsel eklenince placeholder: false yapın.
+const ph = n => `/assets/images/placeholder-0${n}.svg`;
+
+// draft: true keeps a project out of the built site until it is ready to show.
+const allProjects = [
+  {
+    formats: ['animasyon'], slug: 'edu-animasyon-serisi', title: 'Educat Bilim Animasyonları', category: 'Animasyon / Bilim Eğitimi',
+    group: 'films', year: '2026', tags: ['Karakter tasarımı', 'Seedance', 'Yapay zekâ görsel', 'Kurgu'], role: 'Yaratıcı Yönetmenlik · Yapay Zekâ ile Animasyon',
+    description: 'EduCatHUB’ın maskotu Edu’nun anlattığı bilim animasyonları. Anaokulundan 5. sınıfa sıcak bir çizgi dili, 6–8. sınıflar için anime tarzı bir Edu; sahneler yapay zekâ ile üretilip kurguda birleştiriliyor.',
+    image: '/assets/images/projects/edu-animasyon-serisi.jpg', alt: 'Edu Animasyon Serisi’nden kare: kedi maskot Edu bilim anlatıyor', placeholder: false, previewVideo: '/assets/videos/edu-animasyon-serisi-onizleme.mp4', video: '/assets/videos/edu-animasyon-serisi-film.mp4', videoPoster: '/assets/images/projects/edu-animasyon-serisi-poster.jpg', media: []
+  },
+  {
+    formats: ['video', 'animasyon'], slug: 'stembox-can', title: 'Educat StemBOX Animasyonları', category: 'Video / STEM Kitleri',
+    group: 'films', year: '2026', tags: ['Senaryo', 'Dreamina', 'Karakter tutarlılığı'], role: 'Senaryo · Görsel Üretim',
+    description: 'Ahşap STEM kitlerini (T-129 helikopter, top fırlatıcı, topaç) tanıtan videolar. Sunucu karakter Can, sahne sahne yapay zekâ ile görselleştirildi.',
+    image: '/assets/images/projects/stembox-can.jpg', alt: 'STEMBOX videosundan kare: sunucu karakter Can atölyede', placeholder: false, previewVideo: '/assets/videos/stembox-can-onizleme.mp4', video: '/assets/videos/stembox-can-film.mp4', videoPoster: '/assets/images/projects/stembox-can-poster.jpg', media: []
+  },
+  {
+    formats: ['animasyon'], slug: 'doping-sosyal-bilgiler', title: 'Doping Hafıza 5. Sınıf Dodi’nin Harikalar Diyarı', category: 'Animasyon / 5. Sınıf Sosyal Bilgiler',
+    group: 'films', year: '2025', tags: ['Yapay zekâ ile animasyon', 'Harita animasyonu', 'Yeni müfredat'], role: 'İçerik Üretimi · Yapay Zekâ ile Animasyon',
+    description: 'Doping Hafıza için 5. sınıf Sosyal Bilgiler animasyonları. Mezopotamya ve Anadolu medeniyetleri haritalarla anlatılıyor; Dodi’nin Harikalar Diyarı serisi öğrenciyi Yunanistan’da demokrasinin doğduğu sahnelere götürüyor.',
+    image: '/assets/images/projects/doping-sosyal-bilgiler.jpg', alt: 'Dodi’nin Harikalar Diyarı serisinden bir sahne', placeholder: false, previewVideo: '/assets/videos/doping-sosyal-bilgiler-onizleme.mp4', video: '/assets/videos/doping-sosyal-bilgiler-film.mp4', videoPoster: '/assets/images/projects/doping-sosyal-bilgiler-poster.jpg', media: []
+  },
+  {
+    formats: ['animasyon'], slug: 'doping-okul-oncesi', title: 'Doping Hafıza Okul Öncesi Animasyonları', category: 'Animasyon / Okul Öncesi Bilim',
+    group: 'films', year: null, tags: ['Yapay zekâ ile animasyon', 'Bilim', 'Okul öncesi'], role: 'İçerik Üretimi · Yapay Zekâ ile Animasyon',
+    description: 'Okul öncesi çocuklar için merak sorularıyla açılan bilim animasyonları: Gökkuşağı neden oluşur, neden yay şeklindedir? Uzayda ses var mı?',
+    image: '/assets/images/projects/doping-okul-oncesi.jpg', alt: 'Gökkuşağı animasyonundan sevimli bir su damlası karakteri', placeholder: false, previewVideo: '/assets/videos/doping-okul-oncesi-onizleme.mp4', video: '/assets/videos/doping-okul-oncesi-film.mp4', videoPoster: '/assets/images/projects/doping-okul-oncesi-poster.jpg', media: []
+  },
+  {
+    formats: ['animasyon', 'oyun'], slug: 'doping-way-modeli', title: 'Doping Hafıza Way Öğrenme Modeli Animasyonları', category: 'Dallanan Hikâye / Etkileşimli Animasyon',
+    group: 'films', year: null, tags: ['Dallanan senaryo', 'Yapay zekâ ile animasyon', 'Karar anları'], role: 'Senaryo · Yapay Zekâ ile Animasyon',
+    description: 'Öğrencinin seçimleriyle ilerleyen dallanan animasyon hikâyeleri. Mahalle Kupası, Korsan Adası ve Şövalye Takımı; her hikâyede A, B ve C rotaları farklı sonlara çıkıyor.',
+    image: '/assets/images/projects/doping-way-modeli.jpg', alt: 'Korsan Adası hikâyesinden bir sahne', placeholder: false, previewVideo: '/assets/videos/doping-way-modeli-onizleme.mp4', video: '/assets/videos/doping-way-modeli-film.mp4', videoPoster: '/assets/images/projects/doping-way-modeli-poster.jpg', media: []
+  },
+  {
+    formats: ['video', 'animasyon'], slug: 'atomica-reklam-filmi', title: 'Atomica Matematik Atölyesi Reklam Filmi', category: 'Reklam Filmi / Matematik Eğitimi',
+    group: 'work', year: '2026', tags: ['Reklam filmi', 'Yapay zekâ ile animasyon', 'Kurgu'], role: 'Kurucu Ortak · Reklam Filmi',
+    description: 'Atomica Matematik Atölyesi’nin 5. sınıf matematiği için reklam filmi. Matematik, çocuğun içine girdiği 3B görevlere ve 2B hikâyelerde verdiği kararlara dönüşüyor.',
+    image: '/assets/images/projects/atomica-reklam-filmi.jpg', alt: 'Atomica reklam filminden kare: matematik bir göreve dönüşüyor', placeholder: false, previewVideo: '/assets/videos/atomica-reklam-filmi-onizleme.mp4', video: '/assets/videos/atomica-reklam-filmi-film.mp4', videoPoster: '/assets/images/projects/atomica-reklam-filmi-poster.jpg', media: []
+  },
+  {
+    formats: ['animasyon', 'sosyal'], slug: 'atomica-animasyonlari', title: 'Atomica Matematik Atölyesi Animasyonları', category: 'Animasyon / Sosyal Medya',
+    group: 'films', year: '2026', tags: ['Dikey video', 'Motion grafik', 'Matematik'], role: 'Senaryo · Animasyon',
+    description: 'Atomica Matematik Atölyesi için sosyal medyaya hazırlanan dikey animasyonlar. Matematik kavramlarını kısa, grafik sahnelerle anlatıyor.',
+    image: '/assets/images/projects/atomica-animasyonlari.jpg', alt: 'Atomica animasyonundan kare: 30 öğrenci simgesi ve “20 yanlış” yazısı', placeholder: false, previewVideo: '/assets/videos/atomica-animasyonlari-onizleme.mp4', video: '/assets/videos/atomica-animasyonlari-film.mp4', videoPoster: '/assets/images/projects/atomica-animasyonlari-poster.jpg',
+    media: [{ type: 'video', src: '/assets/videos/atomica-animasyonlari-hata-araci.mp4', poster: '/assets/images/projects/atomica-animasyonlari-hata-araci-poster.jpg', title: 'Atomica hata aracı animasyonu' }]
+  },
+  {
+    draft: true, formats: ['oyun', 'web'], slug: 'luminca', title: 'Luminca', category: 'Ürün / Sosyal-Duygusal Öğrenme',
+    group: 'work', year: '2026', tags: ['Ürün tasarımı', 'Dallanan video', 'Öğretmen paneli', 'CASEL raporu'], role: 'Kurucu Ortak · Ürün ve İçerik',
+    description: 'İlkokullar için sosyal-duygusal öğrenme platformu. Öğrenciler dallanan zorbalık önleme videolarında kararlar veriyor; öğretmen dersi tahtadan adım adım yönetiyor, rehber öğretmen sınıfın gelişimini CASEL çerçevesine göre raporlarda izliyor.',
+    image: '/assets/images/projects/luminca-kare.jpg', alt: 'Luminca logosu ve “Her çocuk görünür olsun.” sözü', placeholder: false, previewVideo: '/assets/videos/luminca-onizleme.mp4', video: '/assets/videos/luminca-film.mp4', videoPoster: '/assets/images/projects/luminca-poster.jpg', media: []
+  },
+  {
+    formats: ['animasyon'], slug: 'doping-inkilap-tarihi', title: 'Doping İnkılap Tarihi', category: 'Görsel Üretim / 8. Sınıf İnkılap Tarihi',
+    group: 'films', year: '2025', tags: ['Yapay zekâ görsel', 'Tarih', 'Harita'], role: 'İçerik Üretimi · Yapay Zekâ ile Görsel',
+    description: 'Doping Hafıza’nın 8. sınıf T.C. İnkılap Tarihi ve Atatürkçülük videolarını yenileme çalışması için yapay zekâ ile hazırlanan dönem sahneleri ve haritalar.',
+    image: '/assets/images/projects/doping-inkilap-tarihi.jpg', alt: 'İnkılap Tarihi videoları için hazırlanan dönem sahnesi', placeholder: false,
+    media: [
+      { type: 'pair', items: [
+        { src: '/assets/images/projects/doping-inkilap-1.jpg', alt: 'İnkılap Tarihi için hazırlanan harita sahnesi' },
+        { src: '/assets/images/projects/doping-inkilap-2.jpg', alt: 'İnkılap Tarihi için hazırlanan sahne' }
+      ] },
+      { type: 'pair', items: [
+        { src: '/assets/images/projects/doping-inkilap-4.jpg', alt: 'İnkılap Tarihi için hazırlanan harita' },
+        { src: '/assets/images/projects/doping-inkilap-5.jpg', alt: 'İnkılap Tarihi için hazırlanan sahne' }
+      ] }
+    ]
+  },
+  {
+    formats: ['oyun'], slug: 'doping-simulasyonlari', title: 'Doping Fen Simülasyonları', category: 'Etkileşimli Simülasyon / Fen',
+    group: 'work', year: null, tags: ['3B simülasyon', 'Mobil', 'Fen müfredatı'], role: 'İçerik Tasarımı · Simülasyon',
+    description: 'Doping Hafıza için 5–7. sınıf Fen konularında mobilde çalışan etkileşimli 3B simülasyonlar. Öğrenci deneyi kendisi kuruyor, değişkenleri değiştirip sonucu görüyor.',
+    image: ph(4), alt: 'Geçici proje görseli: Doping Fen Simülasyonları', placeholder: true, media: []
+  },
+  {
+    formats: ['egitim'], slug: 'yapay-zeka-egitimleri', title: 'Yapay Zekâ Eğitimleri', category: 'Eğitim / Atölye',
+    group: 'work', year: null, tags: ['ChatGPT', 'Gemini', 'Yapay zekâ ile animasyon', 'Atölye'], role: 'Eğitmen',
+    description: 'Öğretmenlere yapay zekâ ile animasyon üretimi, kurum çalışanlarına ChatGPT ve Gemini ile günlük iş akışları. Habitat Derneği’nde gönüllü eğitmen, T3 Vakfı’nda öğretmen eğitimleri.',
+    image: ph(5), alt: 'Geçici proje görseli: Yapay Zekâ Eğitimleri', placeholder: true, media: []
+  },
+  {
+    formats: ['web'], slug: 'egitimde-degisim', home: false, title: 'Eğitimde Değişim Konferansı', category: 'Web Sitesi / Etkinlik',
+    group: 'work', year: '2026', tags: ['Web sitesi', 'İçerik paneli', 'Afiş ve e-posta üretimi'], role: 'Web · İçerik Yönetimi',
+    description: 'egitimdedegisim.com: salon programının bir panelden yönetildiği konferans sitesi. Program güncellenince afiş ve duyuru e-postaları aynı veriden üretiliyor.',
+    image: '/assets/images/projects/egitimde-degisim-kare.jpg', alt: '11. Eğitimde Değişim Konferansı sunum başvuruları infografiği', placeholder: false, previewVideo: '/assets/videos/egitimde-degisim-onizleme.mp4', media: []
+  },
+  {
+    formats: ['web', 'sosyal'], slug: 'sk-fen-maltepe', home: false, title: 'SK Fen Maltepe', category: 'Web Sitesi / Okul',
+    group: 'work', year: null, tags: ['Web sitesi', 'Başvuru formu', 'n8n', 'WhatsApp asistanı'], role: 'Web · Başvuru Sistemi · WhatsApp Otomasyonu',
+    description: 'skfenmaltepe.com: program sayfaları, çevrimiçi başvuru formu, kayıtların izlendiği yönetim paneli ve velilerin sorularını yanıtlayan WhatsApp asistanı.',
+    image: ph(7), alt: 'Geçici proje görseli: SK Fen Maltepe', placeholder: true, media: []
+  },
+  {
+    formats: ['web'], slug: 'namaz-molasi', home: false, title: 'Namaz Molası', category: 'Mobil Uygulama / Android',
+    group: 'work', year: '2026', tags: ['Android', 'Ürün tasarımı', 'Google Play'], role: 'Ürün Tasarımı',
+    description: 'Namaz vakitlerinde telefona nazik bir mola veren, sade arayüzlü ve ücretsiz Android uygulaması. Google Play’de kapalı testte.',
+    image: ph(8), alt: 'Geçici proje görseli: Namaz Molası', placeholder: true, media: []
+  }
+];
+export const projects = allProjects.filter(p => !p.draft);
