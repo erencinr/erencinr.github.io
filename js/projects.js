@@ -92,6 +92,18 @@ const allProjects = [
     ]
   },
   {
+    formats: ['animasyon'], slug: 'matematikatolye-ders-animasyonlari', title: 'Matematik Atölyesi Ders Anlatım Animasyonları', category: 'Animasyon / Ders Anlatımı',
+    group: 'work', year: null, tags: ['Ders anlatımı', 'Karakter animasyonu', 'İlkokul matematiği'], role: 'Senaryo, Animasyon ve Kurgu',
+    tools: ['Claude', 'ElevenLabs', 'Epidemic Sound', 'Adobe Premiere Pro'],
+    description: 'matematikatolye.com için hazırladığım ders anlatım animasyonlarından üç örnek. Her biri gündelik bir sorudan yola çıkıyor: kütüphanenin okuma odasına ne kadar halı ve süpürgelik gerekir, kurabiye tepsisinin alanı neden en çarpı boy, bölmede kalan kurabiyeler ve vagonlar ne olacak.',
+    image: '/assets/images/projects/mt-ders-kare.jpg', alt: 'Ders animasyonundan kare: mor karakter ve 8 cm’ye 5 cm kurabiye tepsisi', placeholder: false, previewVideo: '/assets/videos/mt-ders-onizleme.mp4',
+    video: '/assets/videos/mt-ders-alan-neden-en-carpi-boy.mp4', videoPoster: '/assets/images/projects/mt-ders-alan-neden-en-carpi-boy-poster.jpg', videoCaption: 'Alan neden en çarpı boy?',
+    media: [
+      { type: 'video', src: '/assets/videos/mt-ders-cevre-ve-alan-problemleri.mp4', poster: '/assets/images/projects/mt-ders-cevre-ve-alan-problemleri-poster.jpg', title: 'Çevre ve alan problemleri', caption: 'Çevre ve alan problemleri' },
+      { type: 'video', src: '/assets/videos/mt-ders-kalani-ne-yapmali.mp4', poster: '/assets/images/projects/mt-ders-kalani-ne-yapmali-poster.jpg', title: 'Kalanı ne yapmalı?', caption: 'Kalanı ne yapmalı?' }
+    ]
+  },
+  {
     formats: ['oyun'], slug: 'matematikatolye-oyunlar', title: 'Matematik Atölyesi Oyunları ve Simülasyonları', category: 'Oyun / Simülasyon / Matematik',
     group: 'work', year: null, tags: ['Tarayıcı oyunu', 'Akıllı tahta simülasyonu', 'Hikâyeli simülasyon', 'Yarışma', 'İlkokul matematiği'], role: 'Oyun Tasarımı ve Geliştirme',
     description: 'matematikatolye.com’daki bütün oyunları, simülasyonları ve yarışmaları tasarlayıp geliştirdim. Burada üç oyun ve iki simülasyon var: sayıları karşılaştırmaktan açı ölçmeye, abaküsle basamak değerinden geometri şeritleriyle köprü kurmaya kadar her biri tek bir kazanımı bölüm bölüm çalıştırıyor.',
