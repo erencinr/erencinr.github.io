@@ -82,8 +82,8 @@ const allProjects = [
   },
   {
     formats: ['oyun'], slug: 'matematikatolye-oyunlar', title: 'Matematik Atölyesi Oyunları ve Simülasyonları', category: 'Oyun / Simülasyon / Matematik',
-    group: 'work', year: null, tags: ['Tarayıcı oyunu', 'Akıllı tahta simülasyonu', 'Hikâyeli simülasyon', 'İlkokul matematiği'], role: 'Oyun Tasarımı ve Geliştirme',
-    description: 'matematikatolye.com için tarayıcıda oynanan üç oyun ve iki simülasyon. Sayıları karşılaştırmaktan açı ölçmeye, abaküsle basamak değerinden geometri şeritleriyle köprü kurmaya kadar her biri tek bir kazanımı bölüm bölüm çalıştırıyor.',
+    group: 'work', year: null, tags: ['Tarayıcı oyunu', 'Akıllı tahta simülasyonu', 'Hikâyeli simülasyon', 'Yarışma', 'İlkokul matematiği'], role: 'Oyun Tasarımı ve Geliştirme',
+    description: 'matematikatolye.com’daki bütün oyunları, simülasyonları ve yarışmaları tasarlayıp geliştirdim. Burada üç oyun ve iki simülasyon var: sayıları karşılaştırmaktan açı ölçmeye, abaküsle basamak değerinden geometri şeritleriyle köprü kurmaya kadar her biri tek bir kazanımı bölüm bölüm çalıştırıyor.',
     image: '/assets/images/projects/matematikatolye-oyunlar-kare.jpg', alt: 'Açı Topçusu oyunundan kare: açıölçerli top ve turuncu karakter', placeholder: false, previewVideo: '/assets/videos/matematikatolye-oyunlar-onizleme.mp4',
     video: '/assets/videos/matematikatolye-kizak-yolu.mp4', videoPoster: '/assets/images/projects/matematikatolye-kizak-yolu-poster.jpg',
     videoCaption: 'Kızak Yolu (oyun): Karlı pistte kızakla kay, büyük ya da küçük sayının kapısından geç. Çok basamaklı sayıları karşılaştırma, 5 bölüm.',
