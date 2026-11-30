@@ -74,10 +74,11 @@ const allProjects = [
     image: '/assets/images/projects/luminca-kare.jpg', alt: 'Luminca logosu ve “Her çocuk görünür olsun.” sözü', placeholder: false, previewVideo: '/assets/videos/luminca-onizleme.mp4', video: '/assets/videos/luminca-film.mp4', videoPoster: '/assets/images/projects/luminca-poster.jpg', media: []
   },
   {
-    formats: ['animasyon'], slug: 'doping-inkilap-tarihi', title: 'Doping İnkılap Tarihi', category: 'Görsel Üretim / 8. Sınıf İnkılap Tarihi',
-    group: 'films', year: '2025', tags: ['Yapay zekâ görsel', 'Tarih', 'Harita'], role: 'İçerik Üretimi · Yapay Zekâ ile Görsel',
-    description: 'Doping Hafıza’nın 8. sınıf T.C. İnkılap Tarihi ve Atatürkçülük videolarını yenileme çalışması için yapay zekâ ile hazırlanan dönem sahneleri ve haritalar.',
-    image: '/assets/images/projects/doping-inkilap-tarihi.jpg', alt: 'İnkılap Tarihi videoları için hazırlanan dönem sahnesi', placeholder: false,
+    formats: ['animasyon'], slug: 'doping-inkilap-tarihi', title: 'Doping İnkılap Tarihi', category: 'Animasyon / 8. Sınıf İnkılap Tarihi',
+    group: 'films', year: '2024', tags: ['Yapay zekâ görsel', 'Harita animasyonu', 'Tarih'], role: 'İçerik Üretimi · Yapay Zekâ ile Görsel ve Animasyon',
+    tools: ['Adobe After Effects', 'Midjourney', 'Veo 3'],
+    description: 'Doping Hafıza’nın 8. sınıf T.C. İnkılap Tarihi ve Atatürkçülük videolarını yenileme çalışması için hazırlanan dönem sahneleri ve harita animasyonları. Cepheler haritada adım adım açılıyor; gemiler, kaleler ve savaş sahneleri yapay zekâyla üretilip anlatıya yerleştiriliyor.',
+    image: '/assets/images/projects/doping-inkilap-tarihi.jpg', alt: 'İnkılap Tarihi videoları için hazırlanan dönem sahnesi', placeholder: false, previewVideo: '/assets/videos/doping-inkilap-tarihi-onizleme.mp4', video: '/assets/videos/doping-inkilap-tarihi-film.mp4', videoPoster: '/assets/images/projects/doping-inkilap-tarihi-poster.jpg',
     media: [
       { type: 'pair', items: [
         { src: '/assets/images/projects/doping-inkilap-1.jpg', alt: 'İnkılap Tarihi için hazırlanan harita sahnesi' },
