@@ -74,6 +74,9 @@ function applyFilters(animate = true) {
     item.hidden = !(inCategory && matches);
     if (!item.hidden) shown++;
   });
+  // Staggered rows of five and four, counted over the cards still shown.
+  let k = 0;
+  workItems.forEach(item => { if (!item.hidden) { item.style.setProperty('--col', k % 9 < 5 ? 1 + 2 * (k % 9) : 2 + 2 * (k % 9 - 5)); k++; } });
   if (noResults) noResults.hidden = shown > 0;
   if (animate) openFromCentre(120);
 }
@@ -102,18 +105,6 @@ addEventListener('popstate', () => {
 let searchTimer;
 searchInput?.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => applyFilters(), 160); });
 
-// Grid / list, remembered between visits.
-const viewButtons = [...document.querySelectorAll('.views button')];
-function setView(view, animate = true) {
-  if (!grid) return;
-  grid.dataset.view = view;
-  viewButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-  try { localStorage.setItem('work-view', view); } catch {}
-  if (animate) openFromCentre(120);
-}
-viewButtons.forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
-try { if (localStorage.getItem('work-view') === 'list') setView('list', false); } catch {}
-
 // Typewriter intro: first visit of the session only, skippable, off for reduced motion.
 const intro = document.querySelector('.intro');
 // The head script shows the cards after 2.5s only as a fallback if this file fails to run.
@@ -125,7 +116,19 @@ function startReel() {
   if (!reel.src) reel.src = reel.dataset.src;
   reel.play().catch(() => {});
 }
-function reveal() { root.classList.add('ready'); openFromCentre(); startReel(); }
+// The home circle plays its full entrance once per session; a click or key press skips it.
+function ringEntrance() {
+  if (!reel) return;
+  let seen = false;
+  try { seen = sessionStorage.getItem('ring-seen') === '1'; sessionStorage.setItem('ring-seen', '1'); } catch {}
+  if (seen) return;
+  root.classList.add('ring-full');
+  const skip = () => { root.classList.add('ring-skip'); stop(); };
+  const stop = () => { removeEventListener('pointerdown', skip); removeEventListener('keydown', skip); };
+  addEventListener('pointerdown', skip); addEventListener('keydown', skip);
+  setTimeout(stop, 3200);
+}
+function reveal() { ringEntrance(); root.classList.add('ready'); openFromCentre(); startReel(); }
 let seenIntro = true;
 try { seenIntro = sessionStorage.getItem('intro-seen') === '1'; } catch {}
 if (intro && !seenIntro && !motion.matches) {

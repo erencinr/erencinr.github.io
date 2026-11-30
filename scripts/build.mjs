@@ -23,7 +23,7 @@ function page({title = site.title, description = site.description, route = '/', 
   const canonical = site.url + route;
   return `<!doctype html>
 <html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}">${noindex ? '<meta name="robots" content="noindex">' : ''}<link rel="canonical" href="${esc(canonical)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${site.url}/assets/images/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Eren Çınar — Film, yapay zekâ ve yaratıcı yönetmenlik"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F6F5F0"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="preload" href="/assets/fonts/work-sans-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/style.css"><script>document.documentElement.classList.add('js');window.readyTimer=setTimeout(()=>document.documentElement.classList.add('ready'),2500)</script><script type="module" src="/js/main.js"></script></head><body${hero ? ' class="is-index"' : ring ? ' class="is-ring"' : ''}>
-<a class="skip-link" href="#main">İçeriğe geç</a><header class="site-header"><div class="bar"><a class="wordmark" href="/" aria-label="Eren Çınar — ana sayfa">Eren Çınar</a>${hero ? `<div class="views" role="group" aria-label="Görünüm"><button type="button" data-view="grid" aria-pressed="true">Izgara</button><button type="button" data-view="list" aria-pressed="false">Liste</button></div>` : '<span></span>'}<div class="bar-end"><a class="about-link" href="/about/"${active === 'about' ? ' aria-current="page"' : ''}>Hakkımda</a>${socials()}</div></div>${ring ? '' : `<div class="bar bar-2"><nav class="navigation" aria-label="Kategoriler">${nav.map(([key,label,href,navTitle]) => `<a href="${href}"${navTitle ? ` data-filter="${key}" data-title="${esc(navTitle)}"` : ''}${key === active ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('')}</nav>${hero ? '<label class="search"><span>Ara</span><input type="search" autocomplete="off" spellcheck="false" aria-label="İşlerde ara"></label>' : ''}</div>`}</header>${hero || ring ? `<div class="intro" hidden data-text="${esc(site.intro)}"><p class="intro-text" aria-hidden="true"></p><button type="button" class="intro-skip">Atla</button></div>` : ''}
+<a class="skip-link" href="#main">İçeriğe geç</a><header class="site-header"><div class="bar"><a class="wordmark" href="/" aria-label="Eren Çınar — ana sayfa">Eren Çınar</a><span></span><div class="bar-end"><a class="about-link" href="/about/"${active === 'about' ? ' aria-current="page"' : ''}>Hakkımda</a>${socials()}</div></div>${ring ? '' : `<div class="bar bar-2"><nav class="navigation" aria-label="Kategoriler">${nav.map(([key,label,href,navTitle]) => `<a href="${href}"${navTitle ? ` data-filter="${key}" data-title="${esc(navTitle)}"` : ''}${key === active ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('')}</nav>${hero ? '<label class="search"><span>Ara</span><input type="search" autocomplete="off" spellcheck="false" aria-label="İşlerde ara"></label>' : ''}</div>`}</header>${hero || ring ? `<div class="intro" hidden data-text="${esc(site.intro)}"><p class="intro-text" aria-hidden="true"></p><button type="button" class="intro-skip">Atla</button></div>` : ''}
 <main id="main" tabindex="-1">${content}</main><footer class="site-footer"><p>© ${new Date().getFullYear()} Eren Çınar</p><a href="/contact/">İletişime geç</a></footer>
 </body></html>`;
 }
@@ -31,6 +31,8 @@ function initials(title) {
   return title.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toLocaleUpperCase('tr');
 }
 const drift = [[0, 0], [12, 30], [-8, 12], [6, 42], [-14, 6], [10, 24], [-4, 36], [14, 10], [-10, 32], [4, 18]];
+// Cards sit in staggered rows: five, then four set between them, then five again.
+const rowCol = k => (k % 9 < 5 ? 1 + 2 * (k % 9) : 2 + 2 * (k % 9 - 5));
 function card(project, index, activeKey, order = index) {
   const cats = project.formats || [];
   // Web sites and apps live only on their own category page, not on the home grid.
@@ -39,7 +41,7 @@ function card(project, index, activeKey, order = index) {
   const tags = (project.tags || []).map(t => `<li>${esc(t)}</li>`).join('');
   const [dx, dy] = drift[index % drift.length];
   const depth = 4 + (index * 7) % 11;
-  return `<li class="work-item is-in" data-cats="${esc(cats.join(' '))}"${project.home === false ? ' data-home="false"' : ''} data-search="${esc([project.title, project.category, ...(project.tags || [])].join(' ').toLocaleLowerCase('tr'))}" style="--dx:${dx}px;--dy:${dy}px;--d:${depth}${visible ? `;--i:${order}` : ''}"${visible ? '' : ' hidden'}><a class="work-card" href="/project/${project.slug}/"><h2 class="work-title"><span class="work-no">${String(index + 1).padStart(2, '0')}.</span> ${esc(project.title)}</h2><span class="thumb${project.fit === 'contain' ? ' thumb--contain' : ''}">${thumb}${project.previewVideo ? `<video data-hover="${esc(project.previewVideo)}" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}</span><p class="work-meta">${esc(project.category)}</p>${tags ? `<ul class="work-tags">${tags}</ul>` : ''}<span class="work-year">${esc(project.year || '')}</span></a></li>`;
+  return `<li class="work-item is-in" data-cats="${esc(cats.join(' '))}"${project.home === false ? ' data-home="false"' : ''} data-search="${esc([project.title, project.category, ...(project.tags || [])].join(' ').toLocaleLowerCase('tr'))}" style="--dx:${dx}px;--dy:${dy}px;--d:${depth}${visible ? `;--i:${order};--col:${rowCol(order)}` : ''}"${visible ? '' : ' hidden'}><a class="work-card" href="/project/${project.slug}/"><h2 class="work-title"><span class="work-title-in"><span class="work-no">${String(index + 1).padStart(2, '0')}.</span> ${esc(project.title)}</span></h2><span class="thumb${project.fit === 'contain' ? ' thumb--contain' : ''}" style="--rim:url(#rim-${project.slug})">${thumb}${project.previewVideo ? `<video data-hover="${esc(project.previewVideo)}" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}${cardRim(project.slug, index)}</span><p class="work-meta">${esc(project.category)}</p>${tags ? `<ul class="work-tags">${tags}</ul>` : ''}<span class="work-year">${esc(project.year || '')}</span></a></li>`;
 }
 function gallery(activeKey = 'all') {
   return `<h1 class="sr-only">Eren Çınar — ${esc(site.headline)}</h1><div class="gallery-shell"><ul class="work-grid" data-view="grid" aria-label="Seçili işler">${(() => { let n = 0; return projects.map((p, i) => card(p, i, activeKey, (activeKey === 'all' || p.formats?.includes(activeKey)) ? n++ : 0)).join(''); })()}</ul><p class="no-results" hidden>Bu aramaya uyan iş yok.</p></div>`;
@@ -55,18 +57,27 @@ function mediaBlock(block) {
 // registration marks, the way an animator roughs out a drawing before inking it.
 // The reel's edge: a slightly uneven, hand-cut circle with soft corners, like a crater rim.
 // Points as [angle, radius share]; seeded so every build gives the same shape.
-const rim = (() => {
-  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+// Uneven, hand-cut circles. Each seed gives its own tilt and bumps; the home reel uses seed 7.
+function makeRim(seed, plain = false) {
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+  const [a0, p0, a1, p1, p2] = plain ? [0, 0, 0.022, 1, 2.4] : [0.02 + 0.04 * (rnd() + 0.5), 6 * rnd(), 0.015 + 0.02 * (rnd() + 0.5), 6 * rnd(), 6 * rnd()];
   return Array.from({ length: 30 }, (_, i) => {
     const a = (i / 30) * Math.PI * 2;
-    return [a, 1 + 0.022 * Math.sin(3 * a + 1) + 0.012 * Math.sin(5 * a + 2.4) + 0.016 * rnd()];
+    return [a, 1 + a0 * Math.sin(2 * a + p0) + a1 * Math.sin(3 * a + p1) + 0.012 * Math.sin(5 * a + p2) + 0.016 * rnd()];
   });
-})();
-const rimPath = (cx, cy, r, turn = 0, wob = 0) => rim.map(([a, k], i) => {
+}
+const rim = makeRim(7, true);
+const rimPath = (cx, cy, r, turn = 0, wob = 0, pts = rim) => pts.map(([a, k], i) => {
   const rr = r * k * 0.97 + wob * Math.sin(7 * a + turn * 3);
   const x = cx + rr * Math.cos(a + turn), y = cy + rr * Math.sin(a + turn);
   return `${i ? 'L' : 'M'}${x.toFixed(3)} ${y.toFixed(3)}`;
 }).join('') + 'Z';
+// A card's own circle: the image is clipped to it and two pencil strokes trace its edge.
+function cardRim(slug, index) {
+  const pts = makeRim(index * 7919 + 101);
+  const shape = rimPath(0.5, 0.5, 0.5, 0, 0, pts);
+  return `<svg class="thumb-rim" viewBox="0 0 1 1" aria-hidden="true" focusable="false"><clipPath id="rim-${slug}" clipPathUnits="objectBoundingBox"><path d="${shape}"/></clipPath><path d="${rimPath(0.5, 0.5, 0.505, 0, 0, pts)}"/><path d="${rimPath(0.503, 0.497, 0.51, 0.03, 0.004, pts)}"/></svg>`;
+}
 function sketch(keys) {
   const n = keys.length;
   const C = 600, R = 500, P = v => v.toFixed(1);
@@ -101,7 +112,7 @@ function sketch(keys) {
     const next = all[(j + 1) % all.length] + (j + 1 === all.length ? 360 : 0), r = 345 + wr() * 40;
     return `<path class="sk-line sk-strand" style="--k:${8 + j * 0.1}" pathLength="1" d="M${pt(deg, r)}Q${pt((deg + next) / 2, r - 6)} ${pt(next, r + (wr() - 0.5) * 16)}"/>`;
   }).join('');
-  const cross = `<path class="sk-line" style="--k:3" pathLength="1" d="M40 ${C}H285M915 ${C}H1160M${C} 40V285M${C} 915V1160"/>`;
+  const cross = `<path class="sk-line sk-cross" style="--k:3" pathLength="1" d="M40 ${C}H285M915 ${C}H1160M${C} 40V285M${C} 915V1160"/>`;
   const reg = [[70, 70], [1130, 70], [70, 1130], [1130, 1130]]
     .map(([x, y]) => `<g class="sk-reg"><circle cx="${x}" cy="${y}" r="13"/><path d="M${x - 24} ${y}H${x + 24}M${x} ${y - 24}V${y + 24}"/></g>`).join('');
   return `<svg class="ring-sketch" viewBox="0 0 1200 1200" aria-hidden="true" focusable="false"><defs><filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wobble"/><feDisplacementMap in="SourceGraphic" in2="wobble" scale="7" result="hand"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.35" result="graphite"/><feComposite in="hand" in2="graphite" operator="in"/></filter></defs><g filter="url(#pencil)">${rings}${edge}<g class="sk-web">${strands}${links}${threads}</g>${cross}<g class="sk-ticks">${ticks}</g>${reg}</g><g class="sk-nums">${nums}</g></svg>`;
