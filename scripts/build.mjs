@@ -137,7 +137,37 @@ function ring() {
   return `<h1 class="sr-only">Eren Çınar — ${esc(site.headline)}</h1><div class="ring">${sketch(items.map(it => it.key))}<svg class="rim-defs" width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="reel-rim" clipPathUnits="objectBoundingBox"><path d="${rimPath(0.5, 0.5, 0.5)}"/></clipPath></svg><div class="ring-centre" aria-hidden="true"><video class="ring-reel" data-src="/assets/videos/showreel.mp4" poster="/assets/images/showreel.jpg" muted loop playsinline preload="none" tabindex="-1"></video>${items.map(it => it.cover ? `<img data-key="${it.key}" src="${esc(it.cover.image)}" alt="" loading="lazy">` : '').join('')}</div><nav aria-label="İş alanları"><ul>${items.map(it => `<li style="--ang:${it.angle}deg;--i:${it.i}"><a href="${it.href}" data-key="${it.key}"><span class="ring-name">${esc(it.name)}</span> <span class="ring-count">${it.count}</span></a></li>`).join('')}</ul></nav></div>`;
 }
 const pages = new Map();
-pages.set('/', page({active:'all',ring:true,content:ring()}));
+// The sky behind the home circle, drawn in pencil: graphite specks, little crosses, hand-drawn stars
+// and a few small planets, all wobbled and grained like the ring sketch. Seeded so every build draws the same sky.
+function stars() {
+  let seed = 23; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const f = v => v.toFixed(1);
+  const spots = []; // keep shapes apart and out of the circle's centre
+  const place = (gap) => {
+    for (let k = 0; k < 40; k++) {
+      const x = 40 + r() * 1520, y = 40 + r() * 920;
+      if (Math.hypot((x - 800) / 1.3, y - 500) < 310) continue;
+      if (spots.some(([a, b]) => Math.hypot(a - x, b - y) < gap)) continue;
+      spots.push([x, y]); return [x, y];
+    }
+    return null;
+  };
+  const tw = () => r() < 0.3 ? ` class="tw" style="--t:${f(2.5 + r() * 3)}s"` : '';
+  let specks = '', lines = '';
+  for (let i = 0; i < 90; i++) { const p = place(18); if (!p) continue;
+    specks += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${(0.7 + r() * 1.3).toFixed(2)}" opacity="${(0.35 + r() * 0.45).toFixed(2)}"/>`; }
+  for (let i = 0; i < 16; i++) { const p = place(60); if (!p) continue; const [x, y] = p, k = 4 + r() * 5, t = (r() - 0.5) * 0.5;
+    lines += `<path${tw()} d="M${f(x - k)} ${f(y + t * k)}L${f(x + k)} ${f(y - t * k)}M${f(x + t * k)} ${f(y - k)}L${f(x - t * k)} ${f(y + k)}"/>`; }
+  for (let i = 0; i < 9; i++) { const p = place(90); if (!p) continue; const [x, y] = p, R = 6 + r() * 6, rot = r() * Math.PI;
+    let d = ''; for (let j = 0; j <= 10; j++) { const a = rot + j * Math.PI / 5, rr = (j % 2 ? R * 0.42 : R) * (0.9 + r() * 0.2);
+      d += `${j ? 'L' : 'M'}${f(x + rr * Math.cos(a))} ${f(y + rr * Math.sin(a))}`; }
+    lines += `<path${tw()} d="${d}"/>`; }
+  for (let i = 0; i < 4; i++) { const p = place(140); if (!p) continue; const [x, y] = p, R = 5 + r() * 6;
+    lines += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}"/><circle cx="${f(x + 0.8)}" cy="${f(y - 0.6)}" r="${f(R * 1.04)}" opacity=".5"/>`;
+    if (i % 2 === 0) lines += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(R * 2)}" ry="${f(R * 0.55)}" transform="rotate(${Math.round(-25 + r() * 20)} ${f(x)} ${f(y)})"/>`; }
+  return `<svg class="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><filter id="graphite" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1000"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5" result="wobble"/><feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.5" result="hand"/><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="11" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.3" result="tooth"/><feComposite in="hand" in2="tooth" operator="in"/></filter></defs><g filter="url(#graphite)"><g class="sky-specks">${specks}</g><g class="sky-lines">${lines}</g></g></svg>`;
+}
+pages.set('/', page({active:'all',ring:true,content:stars() + ring() + '<p class="ring-line">Eğitim için animasyon, oyun ve simülasyon üretiyorum.</p>'}));
 for (const [key,name,href] of categories) pages.set(href, page({title:`${name} — Eren Çınar`,route:href,active:key,hero:true,content:gallery(key)}));
 pages.set('/about/', page({title:'Hakkımda — Eren Çınar',route:'/about/',active:'about',content:`<section class="about-page" aria-labelledby="about-heading"><h1 class="page-title" id="about-heading">Hakkımda</h1><div class="about-grid"><figure class="portrait">${picture(site.portrait)}${site.portrait.placeholder ? '<figcaption>Portre yakında</figcaption>' : ''}</figure><div class="about-copy"><p class="intro-text">${esc(site.about)}</p><div class="about-body">${(site.aboutParagraphs || []).map(text => `<p>${esc(text)}</p>`).join('')}</div><section class="disciplines" aria-labelledby="disciplines-heading"><h2 class="eyebrow" id="disciplines-heading">Çalışma alanları</h2><ul>${site.disciplines.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><a class="text-link" href="/contact/">Birlikte anlamlı işler üretelim</a></section></div></div></section>`}));
 pages.set('/contact/',page({title:'İletişim — Eren Çınar',route:'/contact/',active:'contact',content:`<section class="page-intro contact-intro"><h1 class="page-title">İletişim</h1></section><div class="contact-list">${site.contacts.map(c=>`<div class="contact-row"><span class="eyebrow">${esc(c.label)}</span><a href="${esc(c.href)}"${c.href.startsWith('https:') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(c.text)}${c.placeholder ? '<span class="sr-only"> (örnek bağlantı)</span>' : ''}</a></div>`).join('')}${site.contacts.some(c=>c.placeholder) ? '<p class="contact-note">İletişim bilgileri güncelleniyor. Bu bağlantılar şimdilik örnektir.</p>' : ''}</div>`}));

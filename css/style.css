@@ -278,3 +278,19 @@
 .gallery-grid img{display:block;width:100%;height:auto}
 .media-gallery figcaption{padding:14px 0 0;font-size:10px;letter-spacing:.05em}
 @media(max-width:639px){.media-gallery{margin:0 16px 36px}.gallery-grid{grid-template-columns:1fr}}
+/* Home: one plain line under the circle saying what the work is */
+.is-ring main{grid-template-rows:1fr auto}
+.ring-line{position:relative;z-index:1;margin:calc(var(--r, 0px) * 0.3 + 24px) 0 0;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.03em}
+.is-ring main{--r:min(30vw,34svh)}
+.js:not(.ready) .ring-line{opacity:0}
+.ready .ring-line{animation:pencil-fade calc(700ms * var(--ts, .25)) ease both;animation-delay:calc(2900ms * var(--ts, .25))}
+.ring-full .ring-line{--ts:1}
+/* Pencil specks behind the circle */
+.sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.sky-specks circle{fill:#5f5d58}
+.sky-lines *{fill:none;stroke:#6f6d67;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.sky .tw{animation:twinkle var(--t) ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.08}}
+.js:not(.ready) .sky{opacity:0}.ready .sky{animation:pencil-fade 1200ms ease both}
+.ring{z-index:1}
+@media(max-width:639px){.ring-line{margin-top:28px;padding:0 16px}}
