@@ -59,14 +59,6 @@ const allProjects = [
     image: '/assets/images/projects/atomica-reklam-filmi.jpg', alt: 'Atomica reklam filminden kare: matematik bir göreve dönüşüyor', placeholder: false, previewVideo: '/assets/videos/atomica-reklam-filmi-onizleme.mp4', video: '/assets/videos/atomica-reklam-filmi-film.mp4', videoPoster: '/assets/images/projects/atomica-reklam-filmi-poster.jpg', media: []
   },
   {
-    formats: ['animasyon', 'sosyal'], slug: 'atomica-animasyonlari', title: 'Atomica Matematik Atölyesi Animasyonları', category: 'Animasyon / Sosyal Medya',
-    group: 'films', year: '2026', tags: ['Dikey video', 'Motion grafik', 'Matematik'], role: 'Senaryo · Animasyon',
-    tools: ['Seedance 2.0', 'GPT Image 2.0', 'ElevenLabs', 'Adobe Premiere Pro'],
-    description: 'Atomica Matematik Atölyesi için sosyal medyaya hazırlanan dikey animasyonlar. Matematik kavramlarını kısa, grafik sahnelerle anlatıyor.',
-    image: '/assets/images/projects/atomica-animasyonlari.jpg', alt: 'Atomica animasyonundan kare: 30 öğrenci simgesi ve “20 yanlış” yazısı', placeholder: false, previewVideo: '/assets/videos/atomica-animasyonlari-onizleme.mp4', video: '/assets/videos/atomica-animasyonlari-film.mp4', videoPoster: '/assets/images/projects/atomica-animasyonlari-poster.jpg',
-    media: [{ type: 'video', src: '/assets/videos/atomica-animasyonlari-hata-araci.mp4', poster: '/assets/images/projects/atomica-animasyonlari-hata-araci-poster.jpg', title: 'Atomica hata aracı animasyonu' }]
-  },
-  {
     formats: ['video'], slug: 'ted-bursluluk-sinavi', title: 'TED Alanya ve Mersin Bursluluk Sınavı', category: 'Reklam Filmi / Okul Tanıtımı',
     group: 'work', year: '2026', tags: ['Reklam filmi', 'Yapay zekâ ile video', 'Kurgu'], role: 'Yapay Zekâ ile Görsel ve Video Üretimi · Kurgu',
     tools: ['GPT Image 2.5', 'Seedance 2.5', 'Adobe Premiere Pro'],
