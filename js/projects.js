@@ -19,43 +19,49 @@ const allProjects = [
   {
     formats: ['animasyon'], slug: 'edu-animasyon-serisi', title: 'Educat Bilim Animasyonları', category: 'Animasyon / Bilim Eğitimi',
     group: 'films', year: '2026', tags: ['Karakter tasarımı', 'Seedance', 'Yapay zekâ görsel', 'Kurgu'], role: 'Yaratıcı Yönetmenlik · Yapay Zekâ ile Animasyon',
+    tools: ['Seedance 2.0', 'Seedance 2.5', 'ElevenLabs', 'Adobe Premiere Pro'],
     description: 'EduCatHUB’ın maskotu Edu’nun anlattığı bilim animasyonları. Anaokulundan 5. sınıfa sıcak bir çizgi dili, 6–8. sınıflar için anime tarzı bir Edu; sahneler yapay zekâ ile üretilip kurguda birleştiriliyor.',
     image: '/assets/images/projects/edu-animasyon-serisi.jpg', alt: 'Edu Animasyon Serisi’nden kare: kedi maskot Edu bilim anlatıyor', placeholder: false, previewVideo: '/assets/videos/edu-animasyon-serisi-onizleme.mp4', video: '/assets/videos/edu-animasyon-serisi-film.mp4', videoPoster: '/assets/images/projects/edu-animasyon-serisi-poster.jpg', media: []
   },
   {
     formats: ['animasyon'], slug: 'stembox-can', title: 'Educat StemBOX Animasyonları', category: 'Animasyon / STEM Kitleri',
     group: 'films', year: '2026', tags: ['Senaryo', 'Dreamina', 'Karakter tutarlılığı'], role: 'Senaryo · Görsel Üretim',
+    tools: ['Seedance 2.0', 'Seedance 2.5', 'ElevenLabs', 'Adobe Premiere Pro'],
     description: 'Ahşap STEM kitlerini (T-129 helikopter, top fırlatıcı, topaç) tanıtan videolar. Sunucu karakter Can, sahne sahne yapay zekâ ile görselleştirildi.',
     image: '/assets/images/projects/stembox-can.jpg', alt: 'STEMBOX videosundan kare: sunucu karakter Can atölyede', placeholder: false, previewVideo: '/assets/videos/stembox-can-onizleme.mp4', video: '/assets/videos/stembox-can-film.mp4', videoPoster: '/assets/images/projects/stembox-can-poster.jpg', media: []
   },
   {
     formats: ['animasyon'], slug: 'doping-sosyal-bilgiler', title: 'Doping Hafıza 5. Sınıf Dodi’nin Harikalar Diyarı', category: 'Animasyon / 5. Sınıf Sosyal Bilgiler',
-    group: 'films', year: '2025', tags: ['Yapay zekâ ile animasyon', 'Harita animasyonu', 'Yeni müfredat'], role: 'İçerik Üretimi · Yapay Zekâ ile Animasyon',
-    description: 'Doping Hafıza için 5. sınıf Sosyal Bilgiler animasyonları. Mezopotamya ve Anadolu medeniyetleri haritalarla anlatılıyor; Dodi’nin Harikalar Diyarı serisi öğrenciyi Yunanistan’da demokrasinin doğduğu sahnelere götürüyor.',
+    group: 'films', year: '2023', tags: ['Animasyon serisi', 'Yapay zekâ ile animasyon', 'Harita animasyonu', 'Yeni müfredat'], role: 'İçerik Üretimi · Yapay Zekâ ile Animasyon',
+    tools: ['Adobe Premiere Pro', 'Kling', 'ElevenLabs'],
+    description: 'Doping Hafıza için 5. sınıf Sosyal Bilgiler müfredatının her konusuna bir video hazırladığımız animasyon serisi. Mezopotamya ve Anadolu medeniyetleri haritalarla anlatılıyor; Dodi’nin Harikalar Diyarı bölümleri öğrenciyi konunun geçtiği yere, örneğin Yunanistan’da demokrasinin doğduğu sahnelere götürüyor.',
     image: '/assets/images/projects/doping-sosyal-bilgiler.jpg', alt: 'Dodi’nin Harikalar Diyarı serisinden bir sahne', placeholder: false, previewVideo: '/assets/videos/doping-sosyal-bilgiler-onizleme.mp4', video: '/assets/videos/doping-sosyal-bilgiler-film.mp4', videoPoster: '/assets/images/projects/doping-sosyal-bilgiler-poster.jpg', media: []
   },
   {
     formats: ['animasyon'], slug: 'doping-okul-oncesi', title: 'Doping Hafıza Okul Öncesi Animasyonları', category: 'Animasyon / Okul Öncesi Bilim',
     group: 'films', year: null, tags: ['Yapay zekâ ile animasyon', 'Bilim', 'Okul öncesi'], role: 'İçerik Üretimi · Yapay Zekâ ile Animasyon',
+    tools: ['Seedance 2.0', 'GPT Image 2.0', 'ElevenLabs', 'Adobe Premiere Pro'],
     description: 'Okul öncesi çocuklar için merak sorularıyla açılan bilim animasyonları: Gökkuşağı neden oluşur, neden yay şeklindedir? Uzayda ses var mı?',
     image: '/assets/images/projects/doping-okul-oncesi.jpg', alt: 'Gökkuşağı animasyonundan sevimli bir su damlası karakteri', placeholder: false, previewVideo: '/assets/videos/doping-okul-oncesi-onizleme.mp4', video: '/assets/videos/doping-okul-oncesi-film.mp4', videoPoster: '/assets/images/projects/doping-okul-oncesi-poster.jpg', media: []
   },
   {
     formats: ['animasyon'], slug: 'doping-way-modeli', title: 'Doping Hafıza Way Öğrenme Modeli Animasyonları', category: 'Dallanan Hikâye / Etkileşimli Animasyon',
     group: 'films', year: null, tags: ['Dallanan senaryo', 'Yapay zekâ ile animasyon', 'Karar anları'], role: 'Senaryo · Yapay Zekâ ile Animasyon',
+    tools: ['Seedance 1.5', 'Adobe Premiere Pro'],
     description: 'Öğrencinin seçimleriyle ilerleyen dallanan animasyon hikâyeleri. Mahalle Kupası, Korsan Adası ve Şövalye Takımı; her hikâyede A, B ve C rotaları farklı sonlara çıkıyor.',
     image: '/assets/images/projects/doping-way-modeli.jpg', alt: 'Korsan Adası hikâyesinden bir sahne', placeholder: false, previewVideo: '/assets/videos/doping-way-modeli-onizleme.mp4', video: '/assets/videos/doping-way-modeli-film.mp4', videoPoster: '/assets/images/projects/doping-way-modeli-poster.jpg', media: []
   },
   {
     formats: ['video', 'animasyon'], slug: 'atomica-reklam-filmi', title: 'Atomica Matematik Atölyesi Reklam Filmi', category: 'Reklam Filmi / Matematik Eğitimi',
     group: 'work', year: '2026', tags: ['Reklam filmi', 'Yapay zekâ ile animasyon', 'Kurgu'], role: 'Kurucu Ortak · Reklam Filmi',
-    tools: ['Seedance 2.0', 'GPT Image 2.0', 'Adobe Premiere Pro'],
+    tools: ['Seedance 2.0', 'GPT Image 2.0', 'ElevenLabs', 'Adobe Premiere Pro'],
     description: 'Atomica Matematik Atölyesi’nin 5. sınıf matematiği için reklam filmi. Matematik, çocuğun içine girdiği 3B görevlere ve 2B hikâyelerde verdiği kararlara dönüşüyor.',
     image: '/assets/images/projects/atomica-reklam-filmi.jpg', alt: 'Atomica reklam filminden kare: matematik bir göreve dönüşüyor', placeholder: false, previewVideo: '/assets/videos/atomica-reklam-filmi-onizleme.mp4', video: '/assets/videos/atomica-reklam-filmi-film.mp4', videoPoster: '/assets/images/projects/atomica-reklam-filmi-poster.jpg', media: []
   },
   {
     formats: ['animasyon', 'sosyal'], slug: 'atomica-animasyonlari', title: 'Atomica Matematik Atölyesi Animasyonları', category: 'Animasyon / Sosyal Medya',
     group: 'films', year: '2026', tags: ['Dikey video', 'Motion grafik', 'Matematik'], role: 'Senaryo · Animasyon',
+    tools: ['Seedance 2.0', 'GPT Image 2.0', 'ElevenLabs', 'Adobe Premiere Pro'],
     description: 'Atomica Matematik Atölyesi için sosyal medyaya hazırlanan dikey animasyonlar. Matematik kavramlarını kısa, grafik sahnelerle anlatıyor.',
     image: '/assets/images/projects/atomica-animasyonlari.jpg', alt: 'Atomica animasyonundan kare: 30 öğrenci simgesi ve “20 yanlış” yazısı', placeholder: false, previewVideo: '/assets/videos/atomica-animasyonlari-onizleme.mp4', video: '/assets/videos/atomica-animasyonlari-film.mp4', videoPoster: '/assets/images/projects/atomica-animasyonlari-poster.jpg',
     media: [{ type: 'video', src: '/assets/videos/atomica-animasyonlari-hata-araci.mp4', poster: '/assets/images/projects/atomica-animasyonlari-hata-araci-poster.jpg', title: 'Atomica hata aracı animasyonu' }]
@@ -121,6 +127,7 @@ const allProjects = [
   {
     formats: ['oyun'], slug: 'doping-simulasyonlari', title: 'Doping Fen Simülasyonları', category: 'Etkileşimli Simülasyon / Fen',
     group: 'work', year: null, tags: ['3B simülasyon', 'Mobil', 'Fen müfredatı'], role: 'İçerik Tasarımı · Simülasyon',
+    tools: ['Codex'],
     description: 'Doping Hafıza için 5–7. sınıf Fen konularında mobilde çalışan etkileşimli 3B simülasyonlar. Öğrenci deneyi kendisi kuruyor, değişkenleri değiştirip sonucu görüyor.',
     image: ph(4), alt: 'Geçici proje görseli: Doping Fen Simülasyonları', placeholder: true, media: []
   },
