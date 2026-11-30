@@ -190,8 +190,9 @@ if (matchMedia('(hover: hover)').matches) {
 // Home ring: show a cover from the hovered or focused work area in the centre.
 document.querySelectorAll('.ring a[data-key]').forEach(link => {
   const img = document.querySelector(`.ring-centre img[data-key="${link.dataset.key}"]`);
-  if (!img) return;
-  const on = () => img.classList.add('is-on'), off = () => img.classList.remove('is-on');
+  const thread = document.querySelector(`.ring-sketch .sk-thread[data-key="${link.dataset.key}"]`);
+  const on = () => { img?.classList.add('is-on'); thread?.classList.add('is-on'); };
+  const off = () => { img?.classList.remove('is-on'); thread?.classList.remove('is-on'); };
   link.addEventListener('pointerenter', on); link.addEventListener('pointerleave', off);
   link.addEventListener('focus', on); link.addEventListener('blur', off);
 });

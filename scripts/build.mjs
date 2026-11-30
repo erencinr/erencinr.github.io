@@ -67,7 +67,8 @@ const rimPath = (cx, cy, r, turn = 0, wob = 0) => rim.map(([a, k], i) => {
   const x = cx + rr * Math.cos(a + turn), y = cy + rr * Math.sin(a + turn);
   return `${i ? 'L' : 'M'}${x.toFixed(3)} ${y.toFixed(3)}`;
 }).join('') + 'Z';
-function sketch(n) {
+function sketch(keys) {
+  const n = keys.length;
   const C = 600, R = 500, P = v => v.toFixed(1);
   const rings = [[0, 0, 497, 12], [3, -2, 504, 131], [-2, 3, 509, 247]]
     .map(([dx, dy, r, rot], i) => `<circle class="sk-line" style="--k:${i}" cx="${C + dx}" cy="${C + dy}" r="${r}" pathLength="1" transform="rotate(${rot} ${C} ${C})"/>`).join('');
@@ -83,10 +84,27 @@ function sketch(n) {
   }).join('');
   const edge = [[0, 0, 0, 0, 4], [2, -1, 0.02, 4, 5]]
     .map(([dx, dy, turn, wob, k]) => `<path class="sk-line sk-edge" style="--k:${k}" pathLength="1" d="${rimPath(C + dx, C + dy, 304, turn, wob)}"/>`).join('');
+  // A loose web out of the reel: one thread to each work area, faint short strands between them,
+  // and a few cross strands linking neighbours. Seeded so the drawing stays the same between builds.
+  let ws = 11; const wr = () => (ws = (ws * 16807) % 2147483647) / 2147483647;
+  const pt = (deg, r) => { const a = deg * Math.PI / 180; return `${P(C + r * Math.cos(a))} ${P(C + r * Math.sin(a))}`; };
+  const threads = keys.map((key, i) => {
+    const deg = -90 + i * 360 / n;
+    return `<path class="sk-line sk-thread" data-key="${key}" style="--k:${6 + i * 0.3}" pathLength="1" d="M${pt(deg, 316)}L${pt(deg + 1.2, 380)}L${pt(deg, 452)}"/>`;
+  }).join('');
+  const spokes = [];
+  for (let i = 0; i < n; i++) for (const f of [0.33, 0.67]) spokes.push(-90 + (i + f + (wr() - 0.5) * 0.12) * 360 / n);
+  const strands = spokes.map((deg, j) => `<path class="sk-line sk-strand" style="--k:${7 + j * 0.15}" pathLength="1" d="M${pt(deg, 314)}L${pt(deg + (wr() - 0.5) * 3, 350 + wr() * 110)}"/>`).join('');
+  const all = [...keys.map((_, i) => -90 + i * 360 / n), ...spokes].sort((a, b) => a - b);
+  const links = all.map((deg, j) => {
+    if (j % 2) return '';
+    const next = all[(j + 1) % all.length] + (j + 1 === all.length ? 360 : 0), r = 345 + wr() * 40;
+    return `<path class="sk-line sk-strand" style="--k:${8 + j * 0.1}" pathLength="1" d="M${pt(deg, r)}Q${pt((deg + next) / 2, r - 6)} ${pt(next, r + (wr() - 0.5) * 16)}"/>`;
+  }).join('');
   const cross = `<path class="sk-line" style="--k:3" pathLength="1" d="M40 ${C}H285M915 ${C}H1160M${C} 40V285M${C} 915V1160"/>`;
   const reg = [[70, 70], [1130, 70], [70, 1130], [1130, 1130]]
     .map(([x, y]) => `<g class="sk-reg"><circle cx="${x}" cy="${y}" r="13"/><path d="M${x - 24} ${y}H${x + 24}M${x} ${y - 24}V${y + 24}"/></g>`).join('');
-  return `<svg class="ring-sketch" viewBox="0 0 1200 1200" aria-hidden="true" focusable="false"><defs><filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wobble"/><feDisplacementMap in="SourceGraphic" in2="wobble" scale="7" result="hand"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.35" result="graphite"/><feComposite in="hand" in2="graphite" operator="in"/></filter></defs><g filter="url(#pencil)">${rings}${edge}${cross}<g class="sk-ticks">${ticks}</g>${reg}</g><g class="sk-nums">${nums}</g></svg>`;
+  return `<svg class="ring-sketch" viewBox="0 0 1200 1200" aria-hidden="true" focusable="false"><defs><filter id="pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wobble"/><feDisplacementMap in="SourceGraphic" in2="wobble" scale="7" result="hand"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.35" result="graphite"/><feComposite in="hand" in2="graphite" operator="in"/></filter></defs><g filter="url(#pencil)">${rings}${edge}<g class="sk-web">${strands}${links}${threads}</g>${cross}<g class="sk-ticks">${ticks}</g>${reg}</g><g class="sk-nums">${nums}</g></svg>`;
 }
 // Home: the work areas sit on a circle; hovering one shows a cover from it in the middle.
 function ring() {
@@ -95,7 +113,7 @@ function ring() {
     const cover = list.find(p => !p.placeholder);
     return { key, name, href, count: list.length, cover, angle: -90 + i * 360 / categories.length, i };
   });
-  return `<h1 class="sr-only">Eren Çınar — ${esc(site.headline)}</h1><div class="ring">${sketch(items.length)}<svg class="rim-defs" width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="reel-rim" clipPathUnits="objectBoundingBox"><path d="${rimPath(0.5, 0.5, 0.5)}"/></clipPath></svg><div class="ring-centre" aria-hidden="true"><video class="ring-reel" data-src="/assets/videos/showreel.mp4" poster="/assets/images/showreel.jpg" muted loop playsinline preload="none" tabindex="-1"></video>${items.map(it => it.cover ? `<img data-key="${it.key}" src="${esc(it.cover.image)}" alt="" loading="lazy">` : '').join('')}</div><nav aria-label="İş alanları"><ul>${items.map(it => `<li style="--ang:${it.angle}deg;--i:${it.i}"><a href="${it.href}" data-key="${it.key}"><span class="ring-name">${esc(it.name)}</span> <span class="ring-count">${it.count}</span></a></li>`).join('')}</ul></nav></div>`;
+  return `<h1 class="sr-only">Eren Çınar — ${esc(site.headline)}</h1><div class="ring">${sketch(items.map(it => it.key))}<svg class="rim-defs" width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="reel-rim" clipPathUnits="objectBoundingBox"><path d="${rimPath(0.5, 0.5, 0.5)}"/></clipPath></svg><div class="ring-centre" aria-hidden="true"><video class="ring-reel" data-src="/assets/videos/showreel.mp4" poster="/assets/images/showreel.jpg" muted loop playsinline preload="none" tabindex="-1"></video>${items.map(it => it.cover ? `<img data-key="${it.key}" src="${esc(it.cover.image)}" alt="" loading="lazy">` : '').join('')}</div><nav aria-label="İş alanları"><ul>${items.map(it => `<li style="--ang:${it.angle}deg;--i:${it.i}"><a href="${it.href}" data-key="${it.key}"><span class="ring-name">${esc(it.name)}</span> <span class="ring-count">${it.count}</span></a></li>`).join('')}</ul></nav></div>`;
 }
 const pages = new Map();
 pages.set('/', page({active:'all',ring:true,content:ring()}));
