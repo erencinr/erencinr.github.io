@@ -54,6 +54,8 @@ function caption(text, link) {
   return `<figcaption>${text ? esc(text) : ''}${link ? ` <a class="play-link" href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label || 'Aç')}</a>` : ''}</figcaption>`;
 }
 function mediaBlock(block) {
+  // A set of images in their own proportions: the first wide, the rest two by two, one caption for all.
+  if (block.type === 'gallery') return `<figure class="media-gallery"><div class="gallery-grid">${block.items.map(item => picture(item)).join('')}</div>${caption(block.caption, block.link)}</figure>`;
   if (block.type === 'pair') return `<div class="media-pair">${block.items.map(item => `<figure class="media-block">${picture(item)}${item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`;
   let media;
   if (block.type === 'video') media = `<video controls playsinline preload="none"${block.poster ? ` poster="${esc(block.poster)}"` : ''} aria-label="${esc(block.title || 'Proje filmi')}"><source src="${esc(block.src)}" type="${esc(block.mime || 'video/mp4')}">${block.captions ? `<track kind="captions" src="${esc(block.captions)}" srclang="${esc(block.captionsLanguage || 'tr')}" label="${esc(block.captionsLabel || 'Türkçe')}" default>` : ''}<p><a href="${esc(block.src)}">Filmi indir</a></p></video>`;

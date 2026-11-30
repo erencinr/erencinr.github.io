@@ -80,13 +80,12 @@ const allProjects = [
     description: 'Doping Hafıza’nın 8. sınıf T.C. İnkılap Tarihi ve Atatürkçülük videolarını yenileme çalışması için hazırlanan dönem sahneleri ve harita animasyonları. Cepheler haritada adım adım açılıyor; gemiler, kaleler ve savaş sahneleri yapay zekâyla üretilip anlatıya yerleştiriliyor.',
     image: '/assets/images/projects/doping-inkilap-tarihi.jpg', alt: 'İnkılap Tarihi videoları için hazırlanan dönem sahnesi', placeholder: false, previewVideo: '/assets/videos/doping-inkilap-tarihi-onizleme.mp4', video: '/assets/videos/doping-inkilap-tarihi-film.mp4', videoPoster: '/assets/images/projects/doping-inkilap-tarihi-poster.jpg',
     media: [
-      { type: 'pair', items: [
-        { src: '/assets/images/projects/doping-inkilap-1.jpg', alt: 'İnkılap Tarihi için hazırlanan harita sahnesi' },
-        { src: '/assets/images/projects/doping-inkilap-2.jpg', alt: 'İnkılap Tarihi için hazırlanan sahne' }
-      ] },
-      { type: 'pair', items: [
-        { src: '/assets/images/projects/doping-inkilap-4.jpg', alt: 'İnkılap Tarihi için hazırlanan harita' },
-        { src: '/assets/images/projects/doping-inkilap-5.jpg', alt: 'İnkılap Tarihi için hazırlanan sahne' }
+      { type: 'gallery', caption: 'Tarihe uygun konsept tasarım çalışması, Midjourney’de yapıldı.', items: [
+        { src: '/assets/images/projects/doping-inkilap-1.jpg', alt: 'İnkılap Tarihi için konsept tasarım: harita sahnesi' },
+        { src: '/assets/images/projects/doping-inkilap-2.jpg', alt: 'İnkılap Tarihi için konsept tasarım: dönem sahnesi' },
+        { src: '/assets/images/projects/doping-inkilap-3.jpg', alt: 'İnkılap Tarihi için konsept tasarım: dönem sahnesi' },
+        { src: '/assets/images/projects/doping-inkilap-4.jpg', alt: 'İnkılap Tarihi için konsept tasarım: harita' },
+        { src: '/assets/images/projects/doping-inkilap-5.jpg', alt: 'İnkılap Tarihi için konsept tasarım: dönem sahnesi' }
       ] }
     ]
   },
@@ -135,28 +134,28 @@ const allProjects = [
     group: 'work', year: '2026', tags: ['Web sitesi', 'İçerik paneli', 'Afiş ve e-posta üretimi'], role: 'Web · İçerik Yönetimi',
     description: 'egitimdedegisim.com: salon programının bir panelden yönetildiği konferans sitesi. Program güncellenince afiş ve duyuru e-postaları aynı veriden üretiliyor.',
     image: '/assets/images/projects/egitimde-degisim-site-kare.jpg', alt: 'Eğitimde Değişim Konferansı web sitesinin açılış ekranı', placeholder: false, previewVideo: '/assets/videos/egitimde-degisim-onizleme.mp4', video: '/assets/videos/egitimde-degisim-film.mp4', videoPoster: '/assets/images/projects/egitimde-degisim-site-poster.jpg',
-    media: [{ type: 'pair', items: [{ src: '/assets/images/projects/egitimde-degisim-telefon-1.jpg', alt: 'Eğitimde Değişim Konferansı sitesi telefonda: açılış' }, { src: '/assets/images/projects/egitimde-degisim-telefon-2.jpg', alt: 'Eğitimde Değişim Konferansı sitesi telefonda: ikinci bölüm' }] }]
+    media: []
   },
   {
     formats: ['web'], slug: 'educat-bilim-web', home: false, title: 'Educat Bilim Web Sitesi', category: 'Web Sitesi / Eğitim Markası',
     group: 'work', year: null, tags: ['Web sitesi', 'Kademe sayfaları', 'Ürün tanıtımı'], role: 'Web Tasarımı ve Geliştirme',
     description: 'educatbilim.com: okul öncesinden ortaokula bilim setlerinin ve dijital içeriklerin tanıtıldığı site. Her kademe için ayrı program sayfası, setler ve deney videoları.',
     image: '/assets/images/projects/educat-bilim-web-site-kare.jpg', alt: 'Educat Bilim web sitesinin açılış ekranı', placeholder: false, previewVideo: '/assets/videos/educat-bilim-web-onizleme.mp4', video: '/assets/videos/educat-bilim-web-film.mp4', videoPoster: '/assets/images/projects/educat-bilim-web-site-poster.jpg',
-    media: [{ type: 'pair', items: [{ src: '/assets/images/projects/educat-bilim-web-telefon-1.jpg', alt: 'Educat Bilim sitesi telefonda: açılış' }, { src: '/assets/images/projects/educat-bilim-web-telefon-2.jpg', alt: 'Educat Bilim sitesi telefonda: ikinci bölüm' }] }]
+    media: []
   },
   {
     formats: ['web'], slug: 'atomica-web', home: false, title: 'Atomica Web Sitesi', category: 'Web Sitesi / Eğitim Platformu',
     group: 'work', year: null, tags: ['Web sitesi', 'Paket sayfaları', 'Oyun tanıtımı'], role: 'Web Tasarımı ve Geliştirme',
     description: 'atomica.com.tr: 5. sınıf matematiği için oyun temelli öğrenme platformunun sitesi. Paketler, oyunlar, 3D deneyler ve her kazanımda işleyen öğrenme döngüsü tek sayfada anlatılıyor.',
     image: '/assets/images/projects/atomica-web-site-kare.jpg', alt: 'Atomica web sitesinin açılış ekranı', placeholder: false, previewVideo: '/assets/videos/atomica-web-onizleme.mp4', video: '/assets/videos/atomica-web-film.mp4', videoPoster: '/assets/images/projects/atomica-web-site-poster.jpg',
-    media: [{ type: 'pair', items: [{ src: '/assets/images/projects/atomica-web-telefon-1.jpg', alt: 'Atomica sitesi telefonda: açılış' }, { src: '/assets/images/projects/atomica-web-telefon-2.jpg', alt: 'Atomica sitesi telefonda: ikinci bölüm' }] }]
+    media: []
   },
   {
     formats: ['web', 'sosyal'], slug: 'sk-fen-maltepe', home: false, title: 'SK Fen Maltepe', category: 'Web Sitesi / Okul',
     group: 'work', year: null, tags: ['Web sitesi', 'Başvuru formu', 'n8n', 'WhatsApp asistanı'], role: 'Web · Başvuru Sistemi · WhatsApp Otomasyonu',
     description: 'skfenmaltepe.com: program sayfaları, çevrimiçi başvuru formu, kayıtların izlendiği yönetim paneli ve velilerin sorularını yanıtlayan WhatsApp asistanı.',
     image: '/assets/images/projects/sk-fen-maltepe-site-kare.jpg', alt: 'SK Fen Maltepe web sitesinin açılış ekranı', placeholder: false, previewVideo: '/assets/videos/sk-fen-maltepe-onizleme.mp4', video: '/assets/videos/sk-fen-maltepe-film.mp4', videoPoster: '/assets/images/projects/sk-fen-maltepe-site-poster.jpg',
-    media: [{ type: 'pair', items: [{ src: '/assets/images/projects/sk-fen-maltepe-telefon-1.jpg', alt: 'SK Fen Maltepe sitesi telefonda: açılış' }, { src: '/assets/images/projects/sk-fen-maltepe-telefon-2.jpg', alt: 'SK Fen Maltepe sitesi telefonda: ikinci bölüm' }] }]
+    media: []
   },
   {
     formats: ['web'], slug: 'namaz-molasi', home: false, title: 'Namaz Molası', category: 'Mobil Uygulama / Android',
