@@ -46,12 +46,17 @@ function card(project, index, activeKey, order = index) {
 function gallery(activeKey = 'all') {
   return `<h1 class="sr-only">Eren Çınar — ${esc(site.headline)}</h1><div class="gallery-shell"><ul class="work-grid" data-view="grid" aria-label="Seçili işler">${(() => { let n = 0; return projects.map((p, i) => card(p, i, activeKey, (activeKey === 'all' || p.formats?.includes(activeKey)) ? n++ : 0)).join(''); })()}</ul><p class="no-results" hidden>Bu aramaya uyan iş yok.</p></div>`;
 }
+// Caption under a film or image, with an optional link out (e.g. to play the game).
+function caption(text, link) {
+  if (!text && !link) return '';
+  return `<figcaption>${text ? esc(text) : ''}${link ? ` <a class="play-link" href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label || 'Aç')}</a>` : ''}</figcaption>`;
+}
 function mediaBlock(block) {
   if (block.type === 'pair') return `<div class="media-pair">${block.items.map(item => `<figure class="media-block">${picture(item)}${item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`;
   let media;
   if (block.type === 'video') media = `<video controls playsinline preload="none"${block.poster ? ` poster="${esc(block.poster)}"` : ''} aria-label="${esc(block.title || 'Proje filmi')}"><source src="${esc(block.src)}" type="${esc(block.mime || 'video/mp4')}">${block.captions ? `<track kind="captions" src="${esc(block.captions)}" srclang="${esc(block.captionsLanguage || 'tr')}" label="${esc(block.captionsLabel || 'Türkçe')}" default>` : ''}<p><a href="${esc(block.src)}">Filmi indir</a></p></video>`;
   else media = picture(block);
-  return `<figure class="media-block${block.fit === 'contain' ? ' media-block--contain' : ''}">${media}${block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : ''}</figure>`;
+  return `<figure class="media-block${block.fit === 'contain' ? ' media-block--contain' : ''}">${media}${caption(block.caption, block.link)}</figure>`;
 }
 // Pencil layout sheet behind the home circle: sketchy rings, frame ticks, centre cross and
 // registration marks, the way an animator roughs out a drawing before inking it.
@@ -134,7 +139,7 @@ pages.set('/contact/',page({title:'İletişim — Eren Çınar',route:'/contact/
 // The watchable film (or the short clip, or the cover) sits under the project text.
 function watch(p) {
   const src = p.video || p.previewVideo;
-  if (src) return `<figure class="watch"><video controls playsinline preload="metadata" poster="${esc(p.videoPoster || p.image)}" aria-label="${esc(p.title)} videosu"><source src="${esc(src)}" type="video/mp4"></video></figure>`;
+  if (src) return `<figure class="watch"><video controls playsinline preload="metadata" poster="${esc(p.videoPoster || p.image)}" aria-label="${esc(p.title)} videosu"><source src="${esc(src)}" type="video/mp4"></video>${caption(p.videoCaption, p.videoLink)}</figure>`;
   if (!p.placeholder) return `<figure class="watch">${picture(p, false)}</figure>`;
   return '';
 }

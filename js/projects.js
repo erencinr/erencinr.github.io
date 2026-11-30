@@ -81,6 +81,21 @@ const allProjects = [
     ]
   },
   {
+    formats: ['oyun'], slug: 'matematikatolye-oyunlar', title: 'Matematik Atölyesi Oyunları ve Simülasyonları', category: 'Oyun / Simülasyon / Matematik',
+    group: 'work', year: null, tags: ['Tarayıcı oyunu', 'Akıllı tahta simülasyonu', 'Hikâyeli simülasyon', 'İlkokul matematiği'], role: 'Oyun Tasarımı ve Geliştirme',
+    description: 'matematikatolye.com için tarayıcıda oynanan üç oyun ve iki simülasyon. Sayıları karşılaştırmaktan açı ölçmeye, abaküsle basamak değerinden geometri şeritleriyle köprü kurmaya kadar her biri tek bir kazanımı bölüm bölüm çalıştırıyor.',
+    image: '/assets/images/projects/matematikatolye-oyunlar-kare.jpg', alt: 'Açı Topçusu oyunundan kare: açıölçerli top ve turuncu karakter', placeholder: false, previewVideo: '/assets/videos/matematikatolye-oyunlar-onizleme.mp4',
+    video: '/assets/videos/matematikatolye-kizak-yolu.mp4', videoPoster: '/assets/images/projects/matematikatolye-kizak-yolu-poster.jpg',
+    videoCaption: 'Kızak Yolu (oyun): Karlı pistte kızakla kay, büyük ya da küçük sayının kapısından geç. Çok basamaklı sayıları karşılaştırma, 5 bölüm.',
+    videoLink: { href: 'https://matematikatolye.com/oyunlar/kizak-yolu', label: 'Oyna' },
+    media: [
+      { type: 'video', src: '/assets/videos/matematikatolye-aci-topcusu.mp4', poster: '/assets/images/projects/matematikatolye-aci-topcusu-poster.jpg', title: 'Açı Topçusu', caption: 'Açı Topçusu (oyun): Topu açıölçerle istenen açıya çevir, ateşle, balonları vur. Kadranı okumaktan gözle tahmine, 5 bölüm.', link: { href: 'https://matematikatolye.com/oyunlar/aci-topcusu', label: 'Oyna' } },
+      { type: 'video', src: '/assets/videos/matematikatolye-boncuk-atolyesi.mp4', poster: '/assets/images/projects/matematikatolye-boncuk-atolyesi-poster.jpg', title: 'Ponpon’un Boncuk Atölyesi', caption: 'Ponpon’un Boncuk Atölyesi (oyun): Siparişteki sayıyı abaküse boncukla kur. Rakamla, çözümlemeyle ve yazıyla gelen siparişler, 5 bölüm.', link: { href: 'https://matematikatolye.com/oyunlar/boncuk-atolyesi', label: 'Oyna' } },
+      { type: 'video', src: '/assets/videos/matematikatolye-tontonun-koprusu.mp4', poster: '/assets/images/projects/matematikatolye-tontonun-koprusu-poster.jpg', title: 'Tonton’un Köprüsü', caption: 'Tonton’un Köprüsü (hikâyeli simülasyon): Geometri şeritleriyle köprü kur. Dik açı, 45° payanda, paralel korkuluk, köşegen ve üçgen kafes; 8 görev.', link: { href: 'https://matematikatolye.com/simulasyonlar/tontonun-koprusu', label: 'Oyna' } },
+      { type: 'video', src: '/assets/videos/matematikatolye-geometri-seritleri.mp4', poster: '/assets/images/projects/matematikatolye-geometri-seritleri-poster.jpg', title: 'Geometri Şeritleri', caption: 'Geometri Şeritleri (akıllı tahta simülasyonu): Delikli şeritleri raptiyeyle birleştir; açı oluştur, açıölçerle ölç, doğruları incele, çokgen kur, çevreyi bul.', link: { href: 'https://matematikatolye.com/simulasyonlar/geometri-seritleri', label: 'Oyna' } }
+    ]
+  },
+  {
     formats: ['oyun'], slug: 'doping-simulasyonlari', title: 'Doping Fen Simülasyonları', category: 'Etkileşimli Simülasyon / Fen',
     group: 'work', year: null, tags: ['3B simülasyon', 'Mobil', 'Fen müfredatı'], role: 'İçerik Tasarımı · Simülasyon',
     description: 'Doping Hafıza için 5–7. sınıf Fen konularında mobilde çalışan etkileşimli 3B simülasyonlar. Öğrenci deneyi kendisi kuruyor, değişkenleri değiştirip sonucu görüyor.',
