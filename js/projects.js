@@ -2,13 +2,14 @@
 // Optional: avif, webp, srcset, position (e.g. '60% 50%'), previewVideo.
 // Media blocks: image, video, pair. See README.md for complete examples.
 // formats: one or more category keys from the list below. A category with no project is hidden from the menu.
+// A fourth value (a project slug) makes the menu and home links open that project page directly.
 export const categories = [
   ['animasyon', 'Animasyon', '/animasyon/'],
   ['video', 'Reklam & Video', '/reklam-video/'],
   ['oyun', 'Oyun & Simülasyon', '/oyun-simulasyon/'],
   ['web', 'Web & Uygulama', '/web-uygulama/'],
   ['sosyal', 'Sosyal Medya', '/sosyal-medya/'],
-  ['egitim', 'Yapay Zekâ Eğitimi', '/yapay-zeka-egitimi/']
+  ['egitim', 'Yapay Zekâ Eğitimi', '/yapay-zeka-egitimi/', 'yapay-zeka-egitimleri']
 ];
 // Görseller şimdilik yer tutucu; gerçek görsel eklenince placeholder: false yapın.
 const ph = n => `/assets/images/placeholder-0${n}.svg`;
@@ -22,7 +23,7 @@ const allProjects = [
     image: '/assets/images/projects/edu-animasyon-serisi.jpg', alt: 'Edu Animasyon Serisi’nden kare: kedi maskot Edu bilim anlatıyor', placeholder: false, previewVideo: '/assets/videos/edu-animasyon-serisi-onizleme.mp4', video: '/assets/videos/edu-animasyon-serisi-film.mp4', videoPoster: '/assets/images/projects/edu-animasyon-serisi-poster.jpg', media: []
   },
   {
-    formats: ['video', 'animasyon'], slug: 'stembox-can', title: 'Educat StemBOX Animasyonları', category: 'Video / STEM Kitleri',
+    formats: ['animasyon'], slug: 'stembox-can', title: 'Educat StemBOX Animasyonları', category: 'Animasyon / STEM Kitleri',
     group: 'films', year: '2026', tags: ['Senaryo', 'Dreamina', 'Karakter tutarlılığı'], role: 'Senaryo · Görsel Üretim',
     description: 'Ahşap STEM kitlerini (T-129 helikopter, top fırlatıcı, topaç) tanıtan videolar. Sunucu karakter Can, sahne sahne yapay zekâ ile görselleştirildi.',
     image: '/assets/images/projects/stembox-can.jpg', alt: 'STEMBOX videosundan kare: sunucu karakter Can atölyede', placeholder: false, previewVideo: '/assets/videos/stembox-can-onizleme.mp4', video: '/assets/videos/stembox-can-film.mp4', videoPoster: '/assets/images/projects/stembox-can-poster.jpg', media: []
@@ -40,7 +41,7 @@ const allProjects = [
     image: '/assets/images/projects/doping-okul-oncesi.jpg', alt: 'Gökkuşağı animasyonundan sevimli bir su damlası karakteri', placeholder: false, previewVideo: '/assets/videos/doping-okul-oncesi-onizleme.mp4', video: '/assets/videos/doping-okul-oncesi-film.mp4', videoPoster: '/assets/images/projects/doping-okul-oncesi-poster.jpg', media: []
   },
   {
-    formats: ['animasyon', 'oyun'], slug: 'doping-way-modeli', title: 'Doping Hafıza Way Öğrenme Modeli Animasyonları', category: 'Dallanan Hikâye / Etkileşimli Animasyon',
+    formats: ['animasyon'], slug: 'doping-way-modeli', title: 'Doping Hafıza Way Öğrenme Modeli Animasyonları', category: 'Dallanan Hikâye / Etkileşimli Animasyon',
     group: 'films', year: null, tags: ['Dallanan senaryo', 'Yapay zekâ ile animasyon', 'Karar anları'], role: 'Senaryo · Yapay Zekâ ile Animasyon',
     description: 'Öğrencinin seçimleriyle ilerleyen dallanan animasyon hikâyeleri. Mahalle Kupası, Korsan Adası ve Şövalye Takımı; her hikâyede A, B ve C rotaları farklı sonlara çıkıyor.',
     image: '/assets/images/projects/doping-way-modeli.jpg', alt: 'Korsan Adası hikâyesinden bir sahne', placeholder: false, previewVideo: '/assets/videos/doping-way-modeli-onizleme.mp4', video: '/assets/videos/doping-way-modeli-film.mp4', videoPoster: '/assets/images/projects/doping-way-modeli-poster.jpg', media: []
@@ -48,6 +49,7 @@ const allProjects = [
   {
     formats: ['video', 'animasyon'], slug: 'atomica-reklam-filmi', title: 'Atomica Matematik Atölyesi Reklam Filmi', category: 'Reklam Filmi / Matematik Eğitimi',
     group: 'work', year: '2026', tags: ['Reklam filmi', 'Yapay zekâ ile animasyon', 'Kurgu'], role: 'Kurucu Ortak · Reklam Filmi',
+    tools: ['Seedance 2.0', 'GPT Image 2.0', 'Adobe Premiere Pro'],
     description: 'Atomica Matematik Atölyesi’nin 5. sınıf matematiği için reklam filmi. Matematik, çocuğun içine girdiği 3B görevlere ve 2B hikâyelerde verdiği kararlara dönüşüyor.',
     image: '/assets/images/projects/atomica-reklam-filmi.jpg', alt: 'Atomica reklam filminden kare: matematik bir göreve dönüşüyor', placeholder: false, previewVideo: '/assets/videos/atomica-reklam-filmi-onizleme.mp4', video: '/assets/videos/atomica-reklam-filmi-film.mp4', videoPoster: '/assets/images/projects/atomica-reklam-filmi-poster.jpg', media: []
   },
@@ -57,6 +59,15 @@ const allProjects = [
     description: 'Atomica Matematik Atölyesi için sosyal medyaya hazırlanan dikey animasyonlar. Matematik kavramlarını kısa, grafik sahnelerle anlatıyor.',
     image: '/assets/images/projects/atomica-animasyonlari.jpg', alt: 'Atomica animasyonundan kare: 30 öğrenci simgesi ve “20 yanlış” yazısı', placeholder: false, previewVideo: '/assets/videos/atomica-animasyonlari-onizleme.mp4', video: '/assets/videos/atomica-animasyonlari-film.mp4', videoPoster: '/assets/images/projects/atomica-animasyonlari-poster.jpg',
     media: [{ type: 'video', src: '/assets/videos/atomica-animasyonlari-hata-araci.mp4', poster: '/assets/images/projects/atomica-animasyonlari-hata-araci-poster.jpg', title: 'Atomica hata aracı animasyonu' }]
+  },
+  {
+    formats: ['video'], slug: 'ted-bursluluk-sinavi', title: 'TED Alanya ve Mersin Bursluluk Sınavı', category: 'Reklam Filmi / Okul Tanıtımı',
+    group: 'work', year: '2026', tags: ['Reklam filmi', 'Yapay zekâ ile video', 'Kurgu'], role: 'Yapay Zekâ ile Görsel ve Video Üretimi · Kurgu',
+    tools: ['GPT Image 2.5', 'Seedance 2.5', 'Adobe Premiere Pro'],
+    description: 'TED Alanya ve TED Mersin kolejlerinin kabul ve bursluluk sınavı için iki reklam filmi. Bir meşale öğrenciden öğrenciye geçerek okulun sınıflarını, laboratuvarını, kütüphanesini ve kampüsünü dolaşıyor; film gün batımında öğrencilerle ve sınav tarihiyle kapanıyor.',
+    image: '/assets/images/projects/ted-bursluluk-kare.jpg', alt: 'TED reklam filminden kare: iki öğrenci okul bahçesinde meşaleyi devrediyor', placeholder: false, previewVideo: '/assets/videos/ted-bursluluk-onizleme.mp4',
+    video: '/assets/videos/ted-bursluluk-alanya.mp4', videoPoster: '/assets/images/projects/ted-bursluluk-alanya-poster.jpg', videoCaption: 'TED Alanya Koleji',
+    media: [{ type: 'video', src: '/assets/videos/ted-bursluluk-mersin.mp4', poster: '/assets/images/projects/ted-bursluluk-mersin-poster.jpg', title: 'TED Mersin Koleji reklam filmi', caption: 'TED Mersin Koleji' }]
   },
   {
     draft: true, formats: ['oyun', 'web'], slug: 'luminca', title: 'Luminca', category: 'Ürün / Sosyal-Duygusal Öğrenme',
@@ -103,8 +114,8 @@ const allProjects = [
   },
   {
     formats: ['egitim'], slug: 'yapay-zeka-egitimleri', title: 'Yapay Zekâ Eğitimleri', category: 'Eğitim / Atölye',
-    group: 'work', year: null, tags: ['ChatGPT', 'Gemini', 'Yapay zekâ ile animasyon', 'Atölye'], role: 'Eğitmen',
-    description: 'Öğretmenlere yapay zekâ ile animasyon üretimi, kurum çalışanlarına ChatGPT ve Gemini ile günlük iş akışları. Habitat Derneği’nde gönüllü eğitmen, T3 Vakfı’nda öğretmen eğitimleri.',
+    group: 'work', year: null, tags: ['Öğretmen eğitimi', 'Öğrenci atölyeleri', 'Kurumsal eğitim', 'ChatGPT ve Gemini', 'Yapay zekâ ile içerik üretimi', 'İş akışı otomasyonu'], role: 'Yapay Zekâ Eğitmeni',
+    description: 'Yapay zekâ eğitimlerine öğretmen ve öğrencilerle başladım, sonra farklı sektörlerden çalışanlara taşıdım. Habitat Derneği’nin Yapay Zekâ Yıldızları programında gönüllü eğitmenim, Perga Tech Akademi’de yapay zekâ eğitmenliği yapıyorum; T3 Vakfı’nda da öğretmen eğitimleri verdim. Öğretmenlerle derste kullanacakları içerik, görsel ve animasyonu yapay zekâyla üretmeyi; öğrencilerle bu araçları merakla ve sorumlulukla kullanmayı; çalışanlarla ChatGPT ve Gemini’yi günlük işe katmayı ve tekrar eden işleri otomasyona bağlamayı çalışıyoruz.',
     image: ph(5), alt: 'Geçici proje görseli: Yapay Zekâ Eğitimleri', placeholder: true, media: []
   },
   {

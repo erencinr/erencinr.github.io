@@ -7,7 +7,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'dist');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const categories = allCategories.filter(([key]) => projects.some(p => p.formats?.includes(key)));
-const nav = [...categories.map(([key,name,href]) => [key,name,href,`${name} — Eren Çınar`])];
+// Where a work area's links go: its own page, or straight to one project when the area names one.
+const areaHref = (href, direct) => direct ? `/project/${direct}/` : href;
+const nav = [...categories.map(([key,name,href,direct]) => [key,name,areaHref(href,direct),direct ? null : `${name} — Eren Çınar`])];
 const icons = {
   'E-posta': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>',
   Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" class="dot"/></svg>',
@@ -124,7 +126,8 @@ function sketch(keys) {
 }
 // Home: the work areas sit on a circle; hovering one shows a cover from it in the middle.
 function ring() {
-  const items = categories.map(([key, name, href], i) => {
+  const items = categories.map(([key, name, base, direct], i) => {
+    const href = areaHref(base, direct);
     const list = projects.filter(p => p.formats?.includes(key));
     const cover = list.find(p => !p.placeholder);
     return { key, name, href, count: list.length, cover, angle: -90 + i * 360 / categories.length, i };
@@ -145,7 +148,7 @@ function watch(p) {
 }
 projects.forEach((p,i) => {
   const next = projects[(i+1)%projects.length];
-  pages.set(`/project/${p.slug}/`,page({title:`${p.title} — Eren Çınar`,description:p.description,route:`/project/${p.slug}/`,active:'',content:`<section class="project-info"><dl class="project-meta"><div><dt>Alan</dt><dd>${esc(p.category)}</dd></div><div><dt>Odak</dt><dd>${esc(p.role)}</dd></div>${p.year ? `<div><dt>Yıl</dt><dd>${esc(p.year)}</dd></div>` : ''}${p.tags?.length ? `<div><dt>Etiketler</dt><dd><ul class="tag-list">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>` : ''}<div><dd><a class="text-link" href="/">Tüm işler</a></dd></div></dl><div><h1>${esc(p.title)}</h1><p class="description">${esc(p.description)}</p>${watch(p)}</div></section>${p.media.map(mediaBlock).join('')}<a class="next-project" href="/project/${next.slug}/"><span class="eyebrow">Sonraki proje</span><strong>${esc(next.title)}</strong></a>`}));
+  pages.set(`/project/${p.slug}/`,page({title:`${p.title} — Eren Çınar`,description:p.description,route:`/project/${p.slug}/`,active:categories.find(c => c[3] === p.slug)?.[0] || '',content:`<section class="project-info"><dl class="project-meta"><div><dt>Alan</dt><dd>${esc(p.category)}</dd></div><div><dt>Odak</dt><dd>${esc(p.role)}</dd></div>${p.year ? `<div><dt>Yıl</dt><dd>${esc(p.year)}</dd></div>` : ''}${p.tags?.length ? `<div><dt>Etiketler</dt><dd><ul class="tag-list">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>` : ''}${p.tools?.length ? `<div><dt>Araçlar</dt><dd><ul class="tag-list">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>` : ''}<div><dd><a class="text-link" href="/">Tüm işler</a></dd></div></dl><div><h1>${esc(p.title)}</h1><p class="description">${esc(p.description)}</p>${watch(p)}</div></section>${p.media.map(mediaBlock).join('')}<a class="next-project" href="/project/${next.slug}/"><span class="eyebrow">Sonraki proje</span><strong>${esc(next.title)}</strong></a>`}));
 });
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});

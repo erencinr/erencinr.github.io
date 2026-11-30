@@ -4,7 +4,7 @@ import { readFile, access } from 'node:fs/promises';
 import { projects, categories as allCategories } from '../js/projects.js';
 import { site } from '../js/site.js';
 const read = route => readFile(new URL(`../dist/${route}`,import.meta.url),'utf8');
-const categories=allCategories.filter(([key])=>projects.some(p=>p.formats?.includes(key))).map(([key,,href])=>[href.replaceAll('/',''),key]);
+const categories=allCategories.filter(([key])=>projects.some(p=>p.formats?.includes(key))).map(([key,,href,direct])=>[href.replaceAll('/',''),key,direct]);
 const routes=['index.html',...categories.map(([dir])=>`${dir}/index.html`),'about/index.html','contact/index.html',...projects.map(p=>`project/${p.slug}/index.html`)];
 test('all public pages have unique SEO metadata, semantic headings and valid local assets', async()=>{
   const titles=new Set();
@@ -24,7 +24,7 @@ test('all public pages have unique SEO metadata, semantic headings and valid loc
 });
 test('filters show the expected project groups',async()=>{
   const home=await read('index.html');
-  for (const [file] of categories) assert.ok(home.includes(`<a href="/${file}/" data-key=`),`home ring links to /${file}/`);
+  for (const [file,,direct] of categories) { const to=direct?`project/${direct}`:file; assert.ok(home.includes(`<a href="/${to}/" data-key=`),`home ring links to /${to}/`); }
   assert.ok(projects.every(p=>p.formats?.length && p.formats.every(f=>allCategories.some(([key])=>key===f))),'every project needs a known category');
   for(const [file,group] of categories){
     const html=await read(`${file}/index.html`);
