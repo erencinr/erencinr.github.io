@@ -291,6 +291,7 @@
 .sky-lines *{fill:none;stroke:#6f6d67;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
 .sky .tw{animation:twinkle var(--t) ease-in-out infinite alternate}
 @keyframes twinkle{to{opacity:.08}}
-.js:not(.ready) .sky{opacity:0}.ready .sky{animation:pencil-fade 1200ms ease both}
+/* The sky comes in last, after the circle has drawn itself */
+.js:not(.ready) .sky{opacity:0}.ready .sky{animation:pencil-fade calc(1400ms * var(--ts, .25)) ease both;animation-delay:calc(2600ms * var(--ts, .25))}.ring-full .sky{--ts:1}
 .ring{z-index:1}
 @media(max-width:639px){.ring-line{margin-top:28px;padding:0 16px}}
