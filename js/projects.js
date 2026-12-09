@@ -205,12 +205,6 @@ const allProjects = [
     description: 'skfenmaltepe.com: program sayfaları, çevrimiçi başvuru formu, kayıtların izlendiği yönetim paneli ve velilerin sorularını yanıtlayan WhatsApp asistanı.',
     image: '/assets/images/projects/sk-fen-maltepe-site-kare.jpg', alt: 'SK Fen Maltepe web sitesinin açılış ekranı', placeholder: false, previewVideo: '/assets/videos/sk-fen-maltepe-onizleme.mp4', video: '/assets/videos/sk-fen-maltepe-film.mp4', videoPoster: '/assets/images/projects/sk-fen-maltepe-site-poster.jpg',
     media: []
-  },
-  {
-    formats: ['web'], slug: 'namaz-molasi', home: false, title: 'Namaz Molası', category: 'Mobil Uygulama / Android',
-    group: 'work', year: '2026', tags: ['Android', 'Ürün tasarımı', 'Google Play'], role: 'Ürün Tasarımı',
-    description: 'Namaz vakitlerinde telefona nazik bir mola veren, sade arayüzlü ve ücretsiz Android uygulaması. Google Play’de kapalı testte.',
-    image: ph(8), alt: 'Geçici proje görseli: Namaz Molası', placeholder: true, media: []
   }
 ];
 export const projects = allProjects.filter(p => !p.draft);
