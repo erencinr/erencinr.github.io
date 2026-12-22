@@ -17,18 +17,18 @@ const ph = n => `/assets/images/placeholder-0${n}.svg`;
 // draft: true keeps a project out of the built site until it is ready to show.
 const allProjects = [
   {
-    formats: ['animasyon'], slug: 'edu-animasyon-serisi', title: 'Educat Bilim Animasyonları', category: 'Animasyon / Bilim Eğitimi',
+    formats: ['animasyon'], slug: 'bilim-animasyonlari', title: 'Bilim Animasyonları', category: 'Animasyon / Bilim Eğitimi',
     group: 'films', year: '2026', tags: ['Karakter tasarımı', 'Seedance', 'Yapay zekâ görsel', 'Kurgu'], role: 'Yaratıcı Yönetmenlik · Yapay Zekâ ile Animasyon',
     tools: ['Seedance 2.0', 'Seedance 2.5', 'ElevenLabs', 'Adobe Premiere Pro'],
-    description: 'EduCatHUB’ın maskotu Edu’nun anlattığı bilim animasyonları. Anaokulundan 5. sınıfa sıcak bir çizgi dili, 6–8. sınıflar için anime tarzı bir Edu; sahneler yapay zekâ ile üretilip kurguda birleştiriliyor.',
-    image: '/assets/images/projects/edu-animasyon-serisi.jpg', alt: 'Edu Animasyon Serisi’nden kare: kedi maskot Edu bilim anlatıyor', placeholder: false, previewVideo: '/assets/videos/edu-animasyon-serisi-onizleme.mp4', video: '/assets/videos/edu-animasyon-serisi-film.mp4', videoPoster: '/assets/images/projects/edu-animasyon-serisi-poster.jpg', media: []
+    description: 'Anaokulundan 8. sınıfa bilim animasyonları. Anaokulundan 5. sınıfa sıcak bir çizgi dili, 6–8. sınıflar için anime tarzı; sahneler yapay zekâ ile üretilip kurguda birleştiriliyor.',
+    image: '/assets/images/projects/bilim-animasyonlari.jpg', alt: 'Bilim animasyonundan kare: lav püskürten bir volkan', placeholder: false, media: []
   },
   {
-    formats: ['animasyon'], slug: 'stembox-can', title: 'Educat StemBOX Animasyonları', category: 'Animasyon / STEM Kitleri',
+    formats: ['animasyon'], slug: 'stem-kitleri', title: 'STEM Kitleri Animasyonları', category: 'Animasyon / STEM Kitleri',
     group: 'films', year: '2026', tags: ['Senaryo', 'Dreamina', 'Karakter tutarlılığı'], role: 'Senaryo · Görsel Üretim',
     tools: ['Seedance 2.0', 'Seedance 2.5', 'ElevenLabs', 'Adobe Premiere Pro'],
-    description: 'Ahşap STEM kitlerini (T-129 helikopter, top fırlatıcı, topaç) tanıtan videolar. Sunucu karakter Can, sahne sahne yapay zekâ ile görselleştirildi.',
-    image: '/assets/images/projects/stembox-can.jpg', alt: 'STEMBOX videosundan kare: sunucu karakter Can atölyede', placeholder: false, previewVideo: '/assets/videos/stembox-can-onizleme.mp4', video: '/assets/videos/stembox-can-film.mp4', videoPoster: '/assets/images/projects/stembox-can-poster.jpg', media: []
+    description: 'Ahşap STEM kitlerini (T-129 helikopter, top fırlatıcı, topaç) tanıtan videolar. Sahneler yapay zekâ ile görselleştirildi.',
+    image: '/assets/images/projects/stem-kitleri.jpg', alt: 'STEM kiti animasyonundan kare: atölye masasında lastikle dönen ahşap makara', placeholder: false, media: []
   },
   {
     formats: ['animasyon'], slug: 'doping-sosyal-bilgiler', title: 'Doping Hafıza 5. Sınıf Dodi’nin Harikalar Diyarı', category: 'Animasyon / 5. Sınıf Sosyal Bilgiler',
@@ -183,13 +183,6 @@ const allProjects = [
     group: 'work', year: '2026', tags: ['Web sitesi', 'İçerik paneli', 'Afiş ve e-posta üretimi'], role: 'Web · İçerik Yönetimi',
     description: 'egitimdedegisim.com: salon programının bir panelden yönetildiği konferans sitesi. Program güncellenince afiş ve duyuru e-postaları aynı veriden üretiliyor.',
     image: '/assets/images/projects/egitimde-degisim-site-kare.jpg', alt: 'Eğitimde Değişim Konferansı web sitesinin açılış ekranı', placeholder: false, previewVideo: '/assets/videos/egitimde-degisim-onizleme.mp4', video: '/assets/videos/egitimde-degisim-film.mp4', videoPoster: '/assets/images/projects/egitimde-degisim-site-poster.jpg',
-    media: []
-  },
-  {
-    formats: ['web'], slug: 'educat-bilim-web', home: false, title: 'Educat Bilim Web Sitesi', category: 'Web Sitesi / Eğitim Markası',
-    group: 'work', year: null, tags: ['Web sitesi', 'Kademe sayfaları', 'Ürün tanıtımı'], role: 'Web Tasarımı ve Geliştirme',
-    description: 'educatbilim.com: okul öncesinden ortaokula bilim setlerinin ve dijital içeriklerin tanıtıldığı site. Her kademe için ayrı program sayfası, setler ve deney videoları.',
-    image: '/assets/images/projects/educat-bilim-web-site-kare.jpg', alt: 'Educat Bilim web sitesinin açılış ekranı', placeholder: false, previewVideo: '/assets/videos/educat-bilim-web-onizleme.mp4', video: '/assets/videos/educat-bilim-web-film.mp4', videoPoster: '/assets/images/projects/educat-bilim-web-site-poster.jpg',
     media: []
   },
   {
