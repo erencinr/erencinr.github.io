@@ -17,20 +17,6 @@ const ph = n => `/assets/images/placeholder-0${n}.svg`;
 // draft: true keeps a project out of the built site until it is ready to show.
 const allProjects = [
   {
-    formats: ['animasyon'], slug: 'bilim-animasyonlari', title: 'Bilim Animasyonları', category: 'Animasyon / Bilim Eğitimi',
-    group: 'films', year: '2026', tags: ['Karakter tasarımı', 'Seedance', 'Yapay zekâ görsel', 'Kurgu'], role: 'Yaratıcı Yönetmenlik · Yapay Zekâ ile Animasyon',
-    tools: ['Seedance 2.0', 'Seedance 2.5', 'ElevenLabs', 'Adobe Premiere Pro'],
-    description: 'Anaokulundan 8. sınıfa bilim animasyonları. Anaokulundan 5. sınıfa sıcak bir çizgi dili, 6–8. sınıflar için anime tarzı; sahneler yapay zekâ ile üretilip kurguda birleştiriliyor.',
-    image: '/assets/images/projects/bilim-animasyonlari.jpg', alt: 'Bilim animasyonundan kare: lav püskürten bir volkan', placeholder: false, media: []
-  },
-  {
-    formats: ['animasyon'], slug: 'stem-kitleri', title: 'STEM Kitleri Animasyonları', category: 'Animasyon / STEM Kitleri',
-    group: 'films', year: '2026', tags: ['Senaryo', 'Dreamina', 'Karakter tutarlılığı'], role: 'Senaryo · Görsel Üretim',
-    tools: ['Seedance 2.0', 'Seedance 2.5', 'ElevenLabs', 'Adobe Premiere Pro'],
-    description: 'Ahşap STEM kitlerini (T-129 helikopter, top fırlatıcı, topaç) tanıtan videolar. Sahneler yapay zekâ ile görselleştirildi.',
-    image: '/assets/images/projects/stem-kitleri.jpg', alt: 'STEM kiti animasyonundan kare: atölye masasında lastikle dönen ahşap makara', placeholder: false, media: []
-  },
-  {
     formats: ['animasyon'], slug: 'doping-sosyal-bilgiler', title: 'Doping Hafıza 5. Sınıf Dodi’nin Harikalar Diyarı', category: 'Animasyon / 5. Sınıf Sosyal Bilgiler',
     group: 'films', year: '2023', tags: ['Animasyon serisi', 'Yapay zekâ ile animasyon', 'Harita animasyonu', 'Yeni müfredat'], role: 'İçerik Üretimi · Yapay Zekâ ile Animasyon',
     tools: ['Adobe Premiere Pro', 'Kling', 'ElevenLabs'],
