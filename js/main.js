@@ -35,7 +35,7 @@ document.querySelectorAll('.reel-control').forEach(button => {
 ambientVideos.forEach(video => video.addEventListener('error', () => { video.hidden = true; }));
 
 // Work index: category filters and search in place, grid/list view,
-// a typewriter intro once per visit, squares opening from the centre and a slow mouse drift.
+// squares opening from the centre and a slow mouse drift.
 const root = document.documentElement;
 const grid = document.querySelector('.work-grid');
 const filterLinks = [...document.querySelectorAll('.navigation a[data-filter]')];
@@ -105,11 +105,9 @@ addEventListener('popstate', () => {
 let searchTimer;
 searchInput?.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => applyFilters(), 160); });
 
-// Typewriter intro: first visit of the session only, skippable, off for reduced motion.
-const intro = document.querySelector('.intro');
 // The head script shows the cards after 2.5s only as a fallback if this file fails to run.
 clearTimeout(window.readyTimer);
-// The home showreel only starts loading once the intro is out of the way.
+// The home showreel only starts loading once the page is revealed.
 const reel = document.querySelector('.ring-reel');
 function startReel() {
   if (!reel || motion.matches) return;
@@ -129,31 +127,7 @@ function ringEntrance() {
   setTimeout(stop, 3200);
 }
 function reveal() { ringEntrance(); root.classList.add('ready'); openFromCentre(); startReel(); }
-let seenIntro = true;
-try { seenIntro = sessionStorage.getItem('intro-seen') === '1'; } catch {}
-if (intro && !seenIntro && !motion.matches) {
-  try { sessionStorage.setItem('intro-seen', '1'); } catch {}
-  const text = intro.dataset.text || '';
-  const out = intro.querySelector('.intro-text');
-  intro.hidden = false;
-  let i = 0, timer = 0, done = false;
-  const finish = () => {
-    if (done) return; done = true; clearTimeout(timer);
-    intro.classList.add('is-leaving');
-    reveal();
-    setTimeout(() => { intro.hidden = true; }, 400);
-  };
-  const type = () => {
-    out.textContent = text.slice(0, ++i);
-    if (i < text.length) timer = setTimeout(type, text[i - 1] === '.' ? 260 : 28);
-    else timer = setTimeout(finish, 900);
-  };
-  timer = setTimeout(type, 350);
-  intro.querySelector('.intro-skip').addEventListener('click', finish);
-  addEventListener('keydown', e => { if (e.key === 'Escape') finish(); }, { once: true });
-} else {
-  requestAnimationFrame(reveal);
-}
+requestAnimationFrame(reveal);
 
 // Each square drifts a little against the mouse, at its own depth.
 if (grid && matchMedia('(hover: hover) and (pointer: fine)').matches && !motion.matches) {

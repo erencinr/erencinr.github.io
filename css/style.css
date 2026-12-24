@@ -58,9 +58,9 @@
 .wordmark{justify-self:start}
 .bar-end{justify-self:end;display:flex;align-items:center;gap:18px}
 .views{display:flex;gap:14px}
-.views button,.intro-skip{background:none;border:0;padding:4px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--muted);cursor:pointer}
-.views button::before,.navigation a::before,.intro-skip::before{content:'[ '}
-.views button::after,.navigation a::after,.intro-skip::after{content:' ]'}
+.views button{background:none;border:0;padding:4px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--muted);cursor:pointer}
+.views button::before,.navigation a::before::before{content:'[ '}
+.views button::after,.navigation a::after::after{content:' ]'}
 .views button::before,.views button::after,.navigation a::before,.navigation a::after{opacity:0;transition:opacity 150ms ease}
 .views button[aria-pressed="true"],.views button:hover{color:var(--text)}
 .views button[aria-pressed="true"]::before,.views button[aria-pressed="true"]::after,.navigation a[aria-current]::before,.navigation a[aria-current]::after,.navigation a:hover::before,.navigation a:hover::after{opacity:1}
@@ -112,15 +112,6 @@
 [data-view="list"] .work-tags{display:flex;grid-column:4;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:0;padding:0;color:var(--muted)}
 [data-view="list"] .work-year{display:block;grid-column:5;text-align:right;color:var(--muted)}
 .tag-list{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0;padding:0}
-
-/* Typewriter intro, once per visit. */
-.intro{position:fixed;inset:0;z-index:50;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
-.intro[hidden]{display:none}
-.intro .intro-text{max-width:520px;margin:0;font-size:13px;line-height:1.7;min-height:5em}
-.intro .intro-text::after{content:'';display:inline-block;width:.55em;height:1.1em;margin-left:2px;vertical-align:-.2em;background:var(--text);animation:caret 1s steps(1) infinite}
-@keyframes caret{50%{opacity:0}}
-.intro-skip{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);text-transform:uppercase;letter-spacing:.04em;color:var(--text)}
-.intro.is-leaving{opacity:0;transition:opacity 400ms ease}
 
 /* Inner pages share the same quiet typewriter voice. */
 .site-footer{padding:20px 24px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border-top:1px solid var(--line)}

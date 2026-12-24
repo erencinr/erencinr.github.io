@@ -4,7 +4,6 @@ export const site = {
   title: 'Eren Çınar — Eğitim Teknolojileri & Yapay Zekâ ile Video Üretimi',
   description: 'Eren Çınar’ın eğitim teknolojisi ürünleri, yapay zekâ ile ürettiği animasyon ve videolar, web projeleri ve eğitimlerinden seçili çalışmalar.',
   headline: 'Merhaba, ben Eren. Eğitim için ürünler, animasyonlar ve videolar üretiyorum.',
-  intro: 'Sınıfta geçen yıllardan sonra eğitim teknolojilerine geçtim. Luminca ve Atomica’nın kurucu ortağıyım.',
   about: 'Pedagojik bakış açısını teknolojiyle birleştirerek kullanıcı ihtiyaçlarına uygun, uygulanabilir dijital öğrenme çözümleri geliştiriyorum.',
   aboutParagraphs: [
     'Eğitim sektöründeki 12 yıllık deneyimimin son yıllarında eğitim teknolojileri, dijital öğrenme ve dijital içerik geliştirme alanlarında uzmanlaştım. Doping Hafıza ve Derslig bünyesinde dijital öğrenme içerikleri, etkileşimli eğitim materyalleri ve yapay zekâ destekli eğitim teknolojileri üzerine çalıştım.',
@@ -13,7 +12,6 @@ export const site = {
   ],
   disciplines: ['Animasyon', 'Reklam ve tanıtım videoları', 'Eğitici oyun ve simülasyon', 'Web tasarım', 'Sosyal medya otomasyonu ve içerik üretimi', 'Yapay zekâ eğitmenliği'],
   portrait: { src: '/assets/images/portrait-placeholder.svg', alt: 'Eren Çınar için geçici portre alanı', placeholder: true },
-  intro: 'Eğitim için animasyonlar, videolar, oyunlar ve simülasyonlar üretiyorum. Yapay zekâyı bir araç olarak kullanıyorum; amacım öğrenmeyi merak edilir kılmak.',
   // Güncel iletişim bilgileri.
   contacts: [
     { label: 'E-posta', text: 'erencnr@gmail.com', href: 'mailto:erencnr@gmail.com', placeholder: false },
